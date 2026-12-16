@@ -85,10 +85,12 @@ h1 {
 #contenido {
   display: grid;
   align-content: start;
+  align-items: start;
 }
 
 .resumen-dia {
   display: grid;
+  align-self: start;
   grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.7fr);
   gap: 0;
   border: 1px solid var(--border);
@@ -146,6 +148,7 @@ h1 {
 }
 
 .temperatura-actual {
+  margin: 0;
   font-size: clamp(3.4rem, 5vw, 4.5rem);
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -157,6 +160,7 @@ h1 {
   display: grid;
   justify-items: start;
   gap: 8px;
+  margin: 0;
 }
 
 .descripcion-clima {

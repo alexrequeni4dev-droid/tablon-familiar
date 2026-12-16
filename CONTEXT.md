@@ -27,7 +27,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización cada 30 minutos; pendiente confirmar legibilidad y datos en la tablet. El usuario autorizó iniciar tareas no vocales con T0/T1 aún en verificación: Vosk, kiosco, pantalla de 8 h y revisión visual de T1 quedan aplazados hasta antes de H3/despliegue final. T0 mantiene micrófono, APIs y TTS aprobados; Vosk recibe búferes con nivel variable, pero no produce parciales. No iniciar la siguiente tarea hasta recibir la verificación humana de T2. Pages y Actions siguen activos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
+T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización cada 30 minutos; la captura de escritorio llevó a ajustar altura y márgenes de la tarjeta. Falta confirmar legibilidad y datos en la tablet. El usuario autorizó iniciar tareas no vocales con T0/T1 aún en verificación: Vosk, kiosco, pantalla de 8 h y revisión visual de T1 quedan aplazados hasta antes de H3/despliegue final. T0 mantiene micrófono, APIs y TTS aprobados; Vosk recibe búferes con nivel variable, pero no produce parciales. No iniciar la siguiente tarea hasta recibir la verificación humana de T2. Pages y Actions siguen activos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
 
 ## Registro de sesiones
 
