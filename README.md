@@ -2,7 +2,7 @@
 
 PWA de kiosco familiar para una Huawei MediaPad M5 lite (Android 8 / EMUI 8) dentro de **WallPanel**: reloj, clima, agenda, lista de la compra, metas con puntos y asistente de voz en español de España. Sin build, sin frameworks, sin servidores en casa; datos en IndexedDB y servicios gratuitos en la nube (GitHub Pages, Open-Meteo, radio-browser, cadena de LLM con claves solo en la tablet).
 
-Estado: **H0 en verificación humana** — la página y el plan de pruebas están preparados; carga y APIs comprobadas en la tablet, micrófono y Vosk pendientes de HTTPS. T1 añade el esqueleto y el workflow de Pages; la publicación todavía requiere push y confirmar que GitHub Actions termina correctamente.
+Estado: **T0 y T1 en verificación humana** — GitHub Actions terminó en verde y GitHub Pages sirve el marco inicial y `test-h0.html` por HTTPS. En la tablet ya se comprobaron la carga y las APIs; micrófono y Vosk siguen pendientes de prueba en HTTPS.
 
 ## Estructura
 

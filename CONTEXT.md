@@ -3,7 +3,7 @@
 > El agente lee este archivo al empezar cada tarea y lo actualiza al terminar. Si está desactualizado, el proyecto va a la deriva: mantenlo al día. Borrar filas de "Registro de sesiones" con más de un mes: el historial fino vive en CHANGELOG.md y en git.
 
 **Actualizado:** 2026-12-16
-**Fase:** H0 en verificación humana; T1 en reintento de Actions/Pages.
+**Fase:** T0 y T1 en verificación humana; Actions/Pages publicado.
 **Repo objetivo:** `tablon-familiar` (GitHub, público, Pages): https://github.com/alexrequeni4dev-droid/tablon-familiar — URL publicada: https://alexrequeni4dev-droid.github.io/tablon-familiar/
 
 ## Tareas
@@ -27,10 +27,12 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T0 sigue EN VERIFICACIÓN HUMANA: la carga y las APIs se comprobaron en la tablet; micrófono y Vosk siguen pendientes de HTTPS. El usuario confirma que Pages está configurado con fuente "GitHub Actions"; falta comprobar el nuevo despliegue y abrir la URL HTTPS para repetir micrófono/Vosk. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push ya busca valores con formato de credencial y no marca prefijos sueltos documentados. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras falten pruebas.
+T1: GitHub Actions está verde; Pages sirve la raíz y `test-h0.html` por HTTPS. Falta confirmación visual humana en la tablet. T0 sigue EN VERIFICACIÓN HUMANA: carga y APIs confirmadas en la tablet; micrófono y Vosk pendientes desde HTTPS. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras falten pruebas.
 
 ## Registro de sesiones
 
 | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-12-16 | T0 | Página y plan H0; tablet confirma carga/APIs, micrófono/Vosk pendientes | `5deab16` |
+| 2026-12-16 | T1 | Pages y Actions publicados; verificación visual pendiente en tablet | `bcf4645` |
+| 2026-12-16 | fix pre-push | Detector ajustado; falsos positivos eliminados | `a341729` |
