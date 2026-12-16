@@ -19,14 +19,36 @@
     </header>
 
     <main id="contenido">
-      <section class="marco-inicial" aria-labelledby="estado-inicial">
-        <p class="sobretitulo">H1 · BASE DEL TABLÓN</p>
-        <h2 id="estado-inicial">Tu espacio familiar empieza aquí</h2>
-        <p>El reloj, el tiempo y las tarjetas familiares se añadirán en las siguientes tareas.</p>
+      <section class="resumen-dia" aria-label="Hora y tiempo">
+        <section class="reloj-card" aria-label="Fecha y hora">
+          <p class="sobretitulo">HOY EN FAMILIA</p>
+          <time id="hora-actual" class="hora-actual">--:--</time>
+          <p id="fecha-actual" class="fecha-actual">Cargando fecha…</p>
+        </section>
+
+        <section class="clima-card" aria-labelledby="titulo-clima">
+          <div class="clima-cabecera">
+            <p id="titulo-clima" class="sobretitulo">EL TIEMPO EN <span id="ciudad-clima">—</span></p>
+          </div>
+          <div class="clima-actual">
+            <p id="temperatura-actual" class="temperatura-actual">—°</p>
+            <div class="clima-descripcion">
+              <p id="descripcion-clima" class="descripcion-clima">Consultando…</p>
+              <span id="calidad-aire" class="calidad-aire">Calidad del aire: consultando…</span>
+            </div>
+          </div>
+          <p id="resumen-diario" class="resumen-diario">Máx. —° · Mín. —° · Lluvia —</p>
+          <ol id="prevision-horaria" class="prevision-horaria" aria-label="Previsión de las próximas horas"></ol>
+          <p id="estado-prevision" class="estado-clima" role="status" aria-live="polite">Consultando Open-Meteo…</p>
+          <p id="detalle-aire" class="detalle-aire">Índice europeo y PM2,5: consultando…</p>
+          <p id="estado-aire" class="estado-clima" role="status" aria-live="polite"></p>
+          <p class="atribucion-clima">Datos de <a href="https://open-meteo.com/">Open-Meteo</a> y CAMS ENSEMBLE.</p>
+        </section>
       </section>
     </main>
 
-    <footer>Tablón Familiar · Base inicial</footer>
+    <footer>Tablón Familiar · Tiempo actualizado cada 30 minutos</footer>
   </div>
+  <script type="module" src="./js/clima.js"></script>
 </body>
 </html>

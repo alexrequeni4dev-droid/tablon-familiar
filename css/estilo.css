@@ -84,34 +84,197 @@ h1 {
 
 #contenido {
   display: grid;
-  align-content: center;
+  align-content: start;
 }
 
-.marco-inicial {
-  min-height: 340px;
+.resumen-dia {
   display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 16px;
-  padding: clamp(24px, 5vw, 56px);
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.7fr);
+  gap: 0;
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--card);
+  overflow: hidden;
 }
 
-.marco-inicial h2 {
-  max-width: 900px;
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  line-height: 1.1;
+.reloj-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px clamp(22px, 3vw, 42px);
 }
 
-.marco-inicial p:last-child {
-  max-width: 760px;
-  margin: 0;
+.reloj-card .sobretitulo {
+  color: var(--green);
+}
+
+.hora-actual {
+  margin: 8px 0 0 -4px;
+  font-size: clamp(4rem, 8vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+  font-variant-numeric: tabular-nums;
+}
+
+.fecha-actual {
+  margin: 10px 0 0;
   color: var(--ink2);
-  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
-  line-height: 1.45;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  text-transform: capitalize;
+}
+
+.clima-card {
+  min-width: 0;
+  padding: 24px clamp(20px, 2.5vw, 36px);
+  border-left: 1px solid var(--border);
+}
+
+.clima-cabecera {
+  margin-bottom: 12px;
+}
+
+.clima-cabecera .sobretitulo {
+  color: var(--ink2);
+}
+
+.clima-actual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+}
+
+.temperatura-actual {
+  font-size: clamp(3.4rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.clima-descripcion {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.descripcion-clima {
+  color: var(--ink2);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 700;
+}
+
+.calidad-aire {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--lav);
+  color: var(--ink2);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.calidad-aire[data-nivel="buena"] {
+  background: var(--leaf-l);
+  color: #166534;
+}
+
+.calidad-aire[data-nivel="razonable"] {
+  background: var(--blue-l);
+  color: #1E40AF;
+}
+
+.calidad-aire[data-nivel="moderada"] {
+  background: var(--orange-l);
+  color: #9A3412;
+}
+
+.calidad-aire[data-nivel="mala"],
+.calidad-aire[data-nivel="muy-mala"],
+.calidad-aire[data-nivel="extremadamente-mala"],
+.calidad-aire[data-nivel="error"] {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.resumen-diario {
+  margin: 12px 0 0;
+  color: var(--ink2);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.prevision-horaria {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.franja-horaria {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--ink2);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.icono-tiempo {
+  width: 28px;
+  height: 28px;
+  color: var(--ink2);
+}
+
+.icono-tiempo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.franja-temperatura {
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.estado-clima,
+.detalle-aire,
+.atribucion-clima {
+  margin: 10px 0 0;
+  color: var(--ink2);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.estado-clima:empty {
+  display: none;
+}
+
+.estado-clima.error {
+  color: #9C1C1C;
+  font-weight: 700;
+}
+
+.atribucion-clima {
+  color: var(--ink3);
+}
+
+.atribucion-clima a {
+  color: inherit;
+}
+
+.app > footer {
+  font-size: 0.9rem;
 }
 
 footer {
@@ -138,8 +301,29 @@ footer {
     flex-basis: 52px;
   }
 
-  .marco-inicial {
-    min-height: 280px;
-    padding: 24px;
+  .resumen-dia {
+    grid-template-columns: 1fr;
+  }
+
+  .reloj-card {
+    padding: 22px 24px 18px;
+  }
+
+  .hora-actual {
+    font-size: clamp(3.8rem, 15vw, 5.5rem);
+  }
+
+  .clima-card {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+    padding: 20px 24px 24px;
+  }
+
+  .prevision-horaria {
+    gap: 6px;
+  }
+
+  .franja-horaria {
+    font-size: 0.8rem;
   }
 }
