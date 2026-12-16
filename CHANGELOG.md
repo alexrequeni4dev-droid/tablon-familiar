@@ -26,3 +26,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - Despliegue T1 verificado: Actions terminó en verde y Pages sirve el marco y la página H0 por HTTPS; queda la comprobación humana en la tablet.
 - Registrados resultados H0 comunicados por el usuario: micrófono y APIs aprobados; TTS y Vosk fallidos; kiosco y pantalla pendientes.
 - Diagnóstico TTS: la tablet responde al ping desde el PC, pero su puerto REST 2971 está cerrado; la voz directa aún no se ha probado.
+- Ruta de WallPanel contrastada con su código fuente: el ajuste se llama «HTTP Settings» → «REST API»; versión instalada no verificada.
