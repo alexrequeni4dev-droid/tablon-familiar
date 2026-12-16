@@ -27,7 +27,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-Ejecutar H0 en la tablet (1–2 h, manual) usando `test-h0.html` y `docs/plan-de-pruebas-H0.md`; después lanzar `/maestro` (una tarea por sesión) hasta H4.
+Ejecutar `/t0-pruebas` y completar H0 en la tablet (1–2 h, manual) usando `test-h0.html` y `docs/plan-de-pruebas-H0.md`. Si H0 pasa, registrar los resultados y marcar T0 como HECHA antes de lanzar `/maestro`; si T0 sigue PENDIENTE, `/maestro` la volverá a seleccionar. Después, `/maestro` ejecuta T1 (una tarea por sesión).
 
 ## Registro de sesiones
 

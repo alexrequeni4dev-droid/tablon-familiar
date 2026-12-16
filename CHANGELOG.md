@@ -9,3 +9,6 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### chore
 - `vscode-kit/`: constitución (`copilot-instructions.md`), prompts de tarea (T0–T6 + maestro + plantilla), `CONTEXT.md` inicial y este changelog.
+
+### docs
+- Revisión del flujo de tareas: aclarado que T0 debe marcarse HECHA tras aprobar H0 antes de usar `/maestro`, que selecciona la primera tarea PENDIENTE.
