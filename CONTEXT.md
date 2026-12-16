@@ -27,12 +27,12 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T1: GitHub Actions está verde; Pages sirve la raíz y `test-h0.html` por HTTPS. Falta confirmación visual humana en la tablet. T0 sigue EN VERIFICACIÓN HUMANA: carga y APIs confirmadas en la tablet; micrófono y Vosk pendientes desde HTTPS. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras falten pruebas.
+T1: GitHub Actions está verde y Pages sirve la raíz y `test-h0.html` por HTTPS; falta confirmar visualmente el marco en la tablet. T0 sigue EN VERIFICACIÓN HUMANA: micrófono y APIs aprobados; Vosk no transcribe y TTS falla con `TypeError: Failed to fetch`; kiosco y pantalla siguen sin resultado comunicado. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras haya fallos o pruebas pendientes. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
 
 ## Registro de sesiones
 
 | Fecha | Tarea | Resultado | Commit |
 |---|---|---|---|
-| 2026-12-16 | T0 | Página y plan H0; tablet confirma carga/APIs, micrófono/Vosk pendientes | `5deab16` |
+| 2026-12-16 | T0 | Micrófono/APIs aprobados; TTS/Vosk fallan; kiosco/pantalla pendientes | `5deab16` |
 | 2026-12-16 | T1 | Pages y Actions publicados; verificación visual pendiente en tablet | `bcf4645` |
 | 2026-12-16 | fix pre-push | Detector ajustado; falsos positivos eliminados | `a341729` |
