@@ -2,19 +2,21 @@
 
 PWA de kiosco familiar para una Huawei MediaPad M5 lite (Android 8 / EMUI 8) dentro de **WallPanel**: reloj, clima, agenda, lista de la compra, metas con puntos y asistente de voz en español de España. Sin build, sin frameworks, sin servidores en casa; datos en IndexedDB y servicios gratuitos en la nube (GitHub Pages, Open-Meteo, radio-browser, cadena de LLM con claves solo en la tablet).
 
-Estado: **pre-H0** — documentación y plan cerrados; el código se construye con las tareas T0–T6 del plan (`docs/03-plan-implementacion.md`). Verificación previa a cualquier código: `docs/plan-de-pruebas-H0.md` (lo crea T0).
+Estado: **H0 en verificación humana** — la página y el plan de pruebas están preparados; carga y APIs comprobadas en la tablet, micrófono y Vosk pendientes de HTTPS. T1 añade el esqueleto y el workflow de Pages; la publicación todavía requiere push y confirmar que GitHub Actions termina correctamente.
 
 ## Estructura
 
 ```
 tablon-familiar/
-├─ docs/       00–06: resumen, análisis, arquitectura, plan, recursos, kit de prompts, cuestionario
-├─ render/     maqueta visual de referencia (2 png + html interactivo)
-├─ tools/      scripts PowerShell para el PC de desarrollo (ver tools/README.md)
-├─ .github/    constitución de Copilot (copilot-instructions.md) + prompts de tarea (T0–T6)
-├─ CONTEXT.md / CHANGELOG.md    memoria entre sesiones del agente
-├─ .gitignore
-└─ css/ js/ voz/ assets/ models/   (vacías: las llena la tarea T1)
+├─ index.html / config.ejemplo.js    marco inicial y configuracion de ejemplo
+├─ css/estilo.css / js/              paleta y modulos previstos por el plan
+├─ test-h0.html                      pruebas tecnicas de la tablet
+├─ docs/ / render/                   documentacion y maqueta de referencia
+├─ tools/                            utilidades PowerShell (ver tools/README.md)
+├─ .github/                          reglas, prompts y workflow de GitHub Pages
+├─ assets/ / models/                 recursos del proyecto (modelo no incluido)
+├─ CONTEXT.md / CHANGELOG.md         memoria y registro de cambios
+└─ .gitignore
 ```
 
 ## Montaje (si aún no está montado)
@@ -47,9 +49,10 @@ Copia `config.ejemplo.ps1` → `config.local.ps1` con la IP de la tablet (queda 
 
 1. Abre el repo en VS Code con sesión de GitHub iniciada.
 2. Chat de Copilot en modo **Agente** → `/t0-pruebas`: genera la página y el plan de pruebas H0.
-3. Después, `/maestro`: una tarea por sesión; tras cada una, verificar en la tablet y recargar:
+3. Completa H0 y marca T0 como HECHA solo cuando todas las pruebas estén verificadas. T1 publica la página por HTTPS cuando se haya hecho push y Actions esté verde; usa esa URL para validar micrófono/Vosk.
+4. Después, `/maestro`: una tarea por sesión; tras cada push, verificar en la tablet y recargar:
    `curl -X POST http://<ip-tablet>:2971/api/command -H "Content-Type: application/json" -d '{"reload":true}'`
-4. Reglas permanentes del agente: `.github/copilot-instructions.md` (tono autoritario, DoD, presupuesto Copilot Free).
+5. Reglas permanentes del agente: `.github/copilot-instructions.md` (tono autoritario, DoD, presupuesto Copilot Free).
 
 ## Documentación (`docs/`)
 

@@ -1,0 +1,145 @@
+:root {
+  --bg: #F4F4F5;
+  --card: #FFFFFF;
+  --border: #E5E7EB;
+  --ink: #111111;
+  --ink2: #6B7280;
+  --ink3: #9CA3AF;
+  --green: #2E9B3E;
+  --blue: #3B82F6;
+  --magenta: #D6246E;
+  --leaf: #16A34A;
+  --orange: #EA580C;
+  --blue-l: #DBEAFE;
+  --pink-l: #FCE7F3;
+  --leaf-l: #DCFCE7;
+  --orange-l: #FEF3E2;
+  --lav: #EEF0FB;
+  --indigo: #4F46E5;
+  --night: #1E2A6E;
+  --gold: #E8C97A;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  width: min(100% - 40px, 1440px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--green);
+  color: var(--card);
+}
+
+.marca {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.sobretitulo {
+  margin: 0 0 4px;
+  color: var(--ink3);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.cabecera .sobretitulo {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+#contenido {
+  display: grid;
+  align-content: center;
+}
+
+.marco-inicial {
+  min-height: 340px;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+}
+
+.marco-inicial h2 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.marco-inicial p:last-child {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ink2);
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  line-height: 1.45;
+}
+
+footer {
+  padding: 8px 4px;
+  color: var(--ink2);
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .app {
+    width: min(100% - 24px, 1440px);
+    padding: 12px 0;
+    gap: 16px;
+  }
+
+  .cabecera {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .marca {
+    width: 52px;
+    height: 52px;
+    flex-basis: 52px;
+  }
+
+  .marco-inicial {
+    min-height: 280px;
+    padding: 24px;
+  }
+}

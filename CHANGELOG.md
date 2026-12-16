@@ -13,3 +13,7 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 ### docs
 - Revisión del flujo de tareas: aclarado que T0 debe marcarse HECHA tras aprobar H0 antes de usar `/maestro`, que selecciona la primera tarea PENDIENTE.
 - T0: añadidas la página de pruebas H0 y la matriz para registrar resultados; T0 queda pendiente de verificación manual en la tablet.
+- T1: actualizado README con el estado real de H0 y la estructura inicial del repo.
+
+### feat
+- T1: añadido el marco HTML, la configuración de ejemplo, la paleta CSS, los módulos vacíos previstos y el workflow de validación/despliegue en Pages.
