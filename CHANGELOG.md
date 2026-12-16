@@ -35,3 +35,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - T2: corregida la altura de la tarjeta y los márgenes de temperatura/descripción tras revisar la captura de escritorio.
 - T2: la fecha conserva minúsculas naturales de `es-ES` (día y mes).
 - T2: verificación humana aprobada en tablet; ciudad real se configurará de forma privada en T6, sin publicarla en el repo.
+- T3: implementadas IndexedDB, agenda por miembro y próximos días con cuenta atrás/aviso, lista de compra, metas semanales con saldo de puntos y backup JSON con confirmación de reemplazo. `node tools/validar.js`, `git diff --check` y pruebas en navegador pasan: alta y persistencia tras recarga, compra, metas, aviso de salida, eventos semanales, restauración de copia y rechazo de copia incompleta sin pérdida de datos. Pendiente verificación humana en tablet, especialmente legibilidad y persistencia tras reinicio eléctrico.

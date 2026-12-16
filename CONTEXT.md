@@ -2,8 +2,8 @@
 
 > El agente lee este archivo al empezar cada tarea y lo actualiza al terminar. Si está desactualizado, el proyecto va a la deriva: mantenlo al día. Borrar filas de "Registro de sesiones" con más de un mes: el historial fino vive en CHANGELOG.md y en git.
 
-**Actualizado:** 2026-12-16
-**Fase:** T0/T1 en verificación humana; T2 HECHA; T3 pendiente.
+**Actualizado:** 2026-12-17
+**Fase:** T0/T1 en verificación humana; T2 HECHA; T3 EN VERIFICACIÓN HUMANA.
 **Repo objetivo:** `tablon-familiar` (GitHub, público, Pages): https://github.com/alexrequeni4dev-droid/tablon-familiar — URL publicada: https://alexrequeni4dev-droid.github.io/tablon-familiar/
 
 ## Tareas
@@ -13,7 +13,7 @@
 | T0 | Página y plan de pruebas H0 (`test-h0.html`) | H0 | EN VERIFICACIÓN HUMANA |
 | T1 | Esqueleto del repo + CI Pages (`deploy.yml`) | H1 (½) | EN VERIFICACIÓN HUMANA |
 | T2 | Reloj + clima Open-Meteo | H1 | HECHA |
-| T3 | IndexedDB + pantallas + export/import | H2 | PENDIENTE |
+| T3 | IndexedDB + pantallas + export/import | H2 | EN VERIFICACIÓN HUMANA |
 | T6 | Asistente de configuración inicial (`docs/06-cuestionario-configuracion.md`) | H2+ | PENDIENTE |
 | T4 | Vosk-WASM + intenciones + TTS WallPanel | H3 | PENDIENTE |
 | T5 | Cadena LLM + Ajustes + acciones | H4 | PENDIENTE |
@@ -27,7 +27,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización cada 30 minutos; el usuario confirmó que hora y datos se ven legibles y cargan en la tablet. La app aún usa Zaragoza del archivo de ejemplo: la localidad real no se guarda en el repo público y se configurará de forma privada en T6, dentro de `ajustes.clima` en IndexedDB. El usuario autorizó iniciar tareas no vocales con T0/T1 aún en verificación: Vosk, kiosco, pantalla de 8 h y revisión visual de T1 quedan aplazados hasta antes de H3/despliegue final. T0 mantiene micrófono, APIs y TTS aprobados; Vosk recibe búferes con nivel variable, pero no produce parciales. T3 sigue pendiente; no iniciar otra tarea en esta sesión. Pages y Actions siguen activos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
+T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización cada 30 minutos; el usuario confirmó que hora y datos se ven legibles y cargan en la tablet. La app aún usa Zaragoza del archivo de ejemplo: la localidad real no se guarda en el repo público y se configurará de forma privada en T6, dentro de IndexedDB. El usuario autorizó iniciar tareas no vocales con T0/T1 aún en verificación: Vosk, kiosco, pantalla de 8 h y revisión visual de T1 quedan aplazados hasta antes de H3/despliegue final. T0 mantiene micrófono, APIs y TTS aprobados; Vosk recibe búferes con nivel variable, pero no produce parciales. T3 implementa IndexedDB, agenda por miembro, eventos próximos, compra, metas y copias JSON. Validaciones locales: `node tools/validar.js`, `git diff --check`; navegador a 1280×800 sin errores JS, alta de reunión con aviso, repetición semanal, compra y metas con saldo; recarga conserva los datos; exportar/importar restaura la copia y rechaza una copia incompleta sin alterar datos. El preview local quedó operativo tras cerrar cinco servidores Python antiguos que compartían el puerto 8765. T3 queda EN VERIFICACIÓN HUMANA: comprobar en tablet la legibilidad, export/import y persistencia tras reinicio eléctrico. No iniciar T6 ni T4 todavía. Pages y Actions siguen activos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
 
 ## Registro de sesiones
 
@@ -37,3 +37,4 @@ T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización 
 | 2026-12-16 | T1 | Pages y Actions publicados; verificación visual pendiente en tablet | `bcf4645` |
 | 2026-12-16 | fix pre-push | Detector ajustado; falsos positivos eliminados | `a341729` |
 | 2026-12-17 | T2 | Reloj y clima publicados; usuario confirma lectura y datos. Ubicación real diferida a T6 privado | `33566b1` |
+| 2026-12-17 | T3 | Pruebas funcionales locales aprobadas; comprobación humana en tablet pendiente | — |

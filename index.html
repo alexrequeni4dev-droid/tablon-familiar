@@ -45,10 +45,244 @@
           <p class="atribucion-clima">Datos de <a href="https://open-meteo.com/">Open-Meteo</a> y CAMS ENSEMBLE.</p>
         </section>
       </section>
+
+      <p id="estado-aplicacion" class="estado-aplicacion" role="status" aria-live="polite">
+        Preparando los datos de esta tablet…
+      </p>
+
+      <div class="tablon-layout">
+        <div class="columna-principal">
+          <section class="panel panel-agenda" aria-labelledby="titulo-agenda">
+            <div class="panel-cabecera">
+              <div>
+                <p class="sobretitulo">ORGANIZACIÓN FAMILIAR</p>
+                <h2 id="titulo-agenda">Hoy</h2>
+              </div>
+              <span id="contador-agenda" class="etiqueta-panel"></span>
+            </div>
+
+            <section id="banner-evento" class="banner-evento" aria-live="polite" hidden>
+              <div>
+                <p class="sobretitulo">PRÓXIMO EVENTO</p>
+                <h3 id="banner-titulo"></h3>
+                <p id="banner-miembro" class="banner-miembro"></p>
+              </div>
+              <div class="banner-hora">
+                <time id="banner-hora"></time>
+                <strong id="banner-cuenta"></strong>
+                <span id="banner-salida" class="banner-salida"></span>
+              </div>
+            </section>
+
+            <form id="form-evento" class="formulario">
+              <h3>Añadir a la agenda</h3>
+              <label class="campo campo-ancho" for="evento-titulo">
+                Evento
+                <input id="evento-titulo" name="titulo" type="text" maxlength="100" required
+                  placeholder="Reunión">
+              </label>
+              <label class="campo" for="evento-fecha">
+                Fecha
+                <input id="evento-fecha" name="fecha" type="date" required>
+              </label>
+              <label class="campo" for="evento-hora">
+                Hora
+                <input id="evento-hora" name="hora" type="time" required>
+              </label>
+              <label class="campo" for="evento-miembro">
+                Para
+                <select id="evento-miembro" name="miembro" required></select>
+              </label>
+              <label class="campo" for="evento-aviso">
+                Aviso antes
+                <select id="evento-aviso" name="aviso">
+                  <option value="0">Sin aviso</option>
+                  <option value="15">15 minutos</option>
+                  <option value="30" selected>30 minutos</option>
+                  <option value="60">1 hora</option>
+                </select>
+              </label>
+              <button class="boton-principal campo-ancho" type="submit">Añadir evento</button>
+              <p id="agenda-estado" class="estado-seccion" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="subseccion">
+              <h3>Agenda por miembro</h3>
+              <div id="agenda-hoy" class="miembros-grid" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section class="panel panel-proximos" aria-labelledby="titulo-proximos">
+            <div class="panel-cabecera">
+              <div>
+                <p class="sobretitulo">PLANIFICACIÓN</p>
+                <h2 id="titulo-proximos">Próximos días</h2>
+              </div>
+              <span class="etiqueta-panel">6 DÍAS</span>
+            </div>
+            <ul id="lista-proximos" class="lista-proximos" aria-live="polite"></ul>
+          </section>
+        </div>
+
+        <aside class="columna-lateral" aria-label="Compra y metas">
+          <section class="panel panel-compra" aria-labelledby="titulo-compra">
+            <div class="panel-cabecera">
+              <div>
+                <p class="sobretitulo">EN ESTA TABLET</p>
+                <h2 id="titulo-compra">Lista de la compra</h2>
+              </div>
+              <span id="contador-compra" class="etiqueta-panel"></span>
+            </div>
+            <form id="form-item" class="formulario formulario-compacto">
+              <label class="campo campo-ancho" for="item-nombre">
+                Artículo
+                <input id="item-nombre" name="nombre" type="text" maxlength="80" required
+                  placeholder="Leche">
+              </label>
+              <label class="campo" for="item-cantidad">
+                Cantidad
+                <input id="item-cantidad" name="cantidad" type="text" maxlength="20" value="1">
+              </label>
+              <button class="boton-principal" type="submit">Añadir</button>
+              <p id="compra-estado" class="estado-seccion campo-ancho" role="status"
+                aria-live="polite"></p>
+            </form>
+            <ul id="lista-compra" class="lista-compra" aria-live="polite"></ul>
+          </section>
+
+          <section class="panel panel-metas" aria-labelledby="titulo-metas">
+            <div class="panel-cabecera">
+              <div>
+                <p class="sobretitulo">OBJETIVOS DE LA FAMILIA</p>
+                <h2 id="titulo-metas">Metas semanales</h2>
+              </div>
+            </div>
+            <div id="anillos-metas" class="anillos-metas" aria-live="polite"></div>
+            <form id="form-meta" class="formulario formulario-compacto">
+              <label class="campo campo-ancho" for="meta-titulo">
+                Meta
+                <input id="meta-titulo" name="titulo" type="text" maxlength="100" required
+                  placeholder="Hacer la cama">
+              </label>
+              <label class="campo campo-ancho" for="meta-miembro">
+                Para
+                <select id="meta-miembro" name="miembro" required></select>
+              </label>
+              <button class="boton-principal campo-ancho" type="submit">Añadir meta semanal</button>
+              <p id="metas-estado" class="estado-seccion campo-ancho" role="status"
+                aria-live="polite"></p>
+            </form>
+            <ul id="lista-metas" class="lista-metas" aria-live="polite"></ul>
+          </section>
+
+          <section class="panel panel-copias" aria-labelledby="titulo-copias">
+            <div class="panel-cabecera">
+              <div>
+                <p class="sobretitulo">SEGURIDAD DE DATOS</p>
+                <h2 id="titulo-copias">Copia de seguridad</h2>
+              </div>
+            </div>
+            <p class="texto-ayuda">Los datos se guardan en esta tablet. Exporta una copia al PC con regularidad.</p>
+            <button id="btn-exportar" class="boton-secundario" type="button">Exportar datos JSON</button>
+            <label class="confirmar-importacion" for="check-importar">
+              <input id="check-importar" type="checkbox">
+              Confirmo sustituir los datos actuales por la copia
+            </label>
+            <input id="archivo-importar" class="entrada-archivo" type="file"
+              accept="application/json,.json" disabled>
+            <label class="boton-secundario boton-importar" for="archivo-importar">
+              Importar copia JSON
+            </label>
+            <p id="copia-estado" class="estado-seccion" role="status" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
     </main>
 
-    <footer>Tablón Familiar · Tiempo actualizado cada 30 minutos</footer>
+    <footer>Tablón Familiar · Datos guardados en esta tablet · Tiempo actualizado cada 30 minutos</footer>
   </div>
   <script type="module" src="./js/clima.js"></script>
+  <script type="module">
+    import { exportarDatos, importarDatos, prepararBase } from "./js/datos.js";
+    import { iniciarAgenda } from "./js/agenda.js";
+    import { iniciarCompra } from "./js/compra.js";
+    import { iniciarMetas } from "./js/metas.js";
+
+    const estadoAplicacion = document.getElementById("estado-aplicacion");
+    const estadoCopias = document.getElementById("copia-estado");
+    const entradaImportacion = document.getElementById("archivo-importar");
+    const checkImportacion = document.getElementById("check-importar");
+
+    function mostrarEstado(elemento, mensaje, error = false) {
+      elemento.textContent = mensaje;
+      elemento.classList.toggle("error", error);
+    }
+
+    function mensajeError(error) {
+      return error instanceof Error ? error.message : String(error);
+    }
+
+    document.getElementById("btn-exportar").addEventListener("click", async () => {
+      try {
+        const datos = await exportarDatos();
+        const archivo = new Blob([JSON.stringify(datos, null, 2)], {
+          type: "application/json;charset=utf-8"
+        });
+        const url = URL.createObjectURL(archivo);
+        const enlace = document.createElement("a");
+        enlace.href = url;
+        const ahora = new Date();
+        const fechaLocal = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, "0")}-${String(ahora.getDate()).padStart(2, "0")}`;
+        enlace.download = `tablon-familiar-${fechaLocal}.json`;
+        enlace.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        mostrarEstado(estadoCopias, "Copia JSON descargada.");
+      } catch (error) {
+        mostrarEstado(estadoCopias, `No se pudo exportar la copia: ${mensajeError(error)}`, true);
+      }
+    });
+
+    checkImportacion.addEventListener("change", () => {
+      entradaImportacion.disabled = !checkImportacion.checked;
+      if (!checkImportacion.checked) entradaImportacion.value = "";
+    });
+
+    function leerArchivo(archivo) {
+      return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+        lector.onload = () => resolve(String(lector.result));
+        lector.onerror = () => reject(lector.error || new Error("No se pudo leer el archivo."));
+        lector.onabort = () => reject(new Error("La lectura del archivo se ha cancelado."));
+        lector.readAsText(archivo, "UTF-8");
+      });
+    }
+
+    entradaImportacion.addEventListener("change", async () => {
+      const archivo = entradaImportacion.files[0];
+      if (!archivo) return;
+      try {
+        const datos = JSON.parse(await leerArchivo(archivo));
+        await importarDatos(datos);
+        mostrarEstado(estadoCopias, "Copia importada. Recargando los datos…");
+        window.setTimeout(() => window.location.reload(), 500);
+      } catch (error) {
+        mostrarEstado(estadoCopias, `No se pudo importar la copia: ${mensajeError(error)}`, true);
+      } finally {
+        entradaImportacion.value = "";
+      }
+    });
+
+    async function iniciarTablon() {
+      try {
+        await prepararBase();
+        await Promise.all([iniciarAgenda(), iniciarCompra(), iniciarMetas()]);
+        mostrarEstado(estadoAplicacion, "Datos guardados en esta tablet.");
+      } catch (error) {
+        mostrarEstado(estadoAplicacion, `No se pudieron iniciar los datos locales: ${mensajeError(error)}`, true);
+      }
+    }
+
+    void iniciarTablon();
+  </script>
 </body>
 </html>
