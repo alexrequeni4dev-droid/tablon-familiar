@@ -12,3 +12,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### docs
 - Revisión del flujo de tareas: aclarado que T0 debe marcarse HECHA tras aprobar H0 antes de usar `/maestro`, que selecciona la primera tarea PENDIENTE.
+- T0: añadidas la página de pruebas H0 y la matriz para registrar resultados; T0 queda pendiente de verificación manual en la tablet.

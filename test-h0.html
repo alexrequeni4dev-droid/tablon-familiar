@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172033">
+  <title>Pruebas H0 · Tablón Familiar</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #eef2f8;
+      color: #172033;
+      font-size: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 8px; }
+    h2 { font-size: 1.5rem; margin: 0 0 12px; }
+    p { line-height: 1.5; }
+
+    .intro, .card {
+      background: #fff;
+      border: 1px solid #d5ddec;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+
+    .notice {
+      border-left: 6px solid #e89100;
+      padding: 12px 16px;
+      background: #fff7e6;
+      border-radius: 8px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      margin: 12px 0;
+    }
+
+    label { display: block; font-weight: 700; margin-bottom: 6px; }
+
+    input {
+      width: min(100%, 560px);
+      min-height: 56px;
+      border: 2px solid #8794aa;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+
+    button {
+      min-height: 64px;
+      min-width: 180px;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      background: #173a72;
+      color: #fff;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    button.secondary { background: #475569; }
+    button:disabled { background: #788397; cursor: not-allowed; }
+
+    .status {
+      min-height: 30px;
+      margin: 12px 0 0;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .status.error { color: #9c1c1c; }
+    .status.success { color: #126237; }
+    .status.info { color: #234b83; }
+    .result { font-size: 1.1rem; font-weight: 650; }
+
+    .meter {
+      height: 28px;
+      max-width: 620px;
+      overflow: hidden;
+      background: #dce3ed;
+      border-radius: 20px;
+      margin-top: 12px;
+    }
+
+    .meter-fill {
+      width: 0;
+      height: 100%;
+      background: #16834a;
+      transition: width 80ms linear;
+    }
+
+    .small { font-size: .92rem; color: #39465b; }
+    code { overflow-wrap: anywhere; }
+
+    @media (max-width: 560px) {
+      body { padding: 12px; }
+      .intro, .card { padding: 16px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <h1>Pruebas H0</h1>
+    <p>Comprobaciones técnicas del kiosco antes de empezar el código del tablón.</p>
+    <p class="notice">
+      Para probar el micrófono en la tablet, abre esta página por HTTPS. Un sitio servido
+      por HTTP desde la IP del PC no es un origen seguro; HTTP solo vale para una prueba
+      local en el mismo dispositivo usando <code>localhost</code>.
+    </p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="mic-title">
+      <h2 id="mic-title">1 · Micrófono</h2>
+      <p>Da permiso cuando el navegador lo pida y habla cerca de la tablet.</p>
+      <div class="controls">
+        <button id="mic-start" type="button">Probar micrófono</button>
+        <button id="mic-stop" class="secondary" type="button" disabled>Parar micrófono</button>
+      </div>
+      <div class="meter" role="meter" aria-label="Nivel de micrófono" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="mic-meter" class="meter-fill"></div>
+      </div>
+      <p id="mic-status" class="status" role="status" aria-live="polite">Sin probar.</p>
+    </section>
+
+    <section class="card" aria-labelledby="vosk-title">
+      <h2 id="vosk-title">2 · Reconocimiento Vosk</h2>
+      <p class="small">
+        El archivo de prueba es el modelo español 0.3 servido por el demo oficial de
+        vosk-browser. No es el modelo objetivo 0.42 del plan; el 0.42 se publica como ZIP
+        y esta biblioteca requiere un archivo tar.gz. Un resultado aquí comprueba el
+        funcionamiento general de Vosk, no el rendimiento del modelo 0.42.
+      </p>
+      <label for="model-url">URL del modelo Vosk compatible (.tar.gz)</label>
+      <input id="model-url" type="url" autocomplete="url"
+        value="https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-es-0.3.tar.gz">
+      <div class="controls">
+        <button id="model-load" type="button">Cargar modelo</button>
+        <button id="vosk-start" type="button" disabled>Empezar reconocimiento</button>
+        <button id="vosk-stop" class="secondary" type="button" disabled>Parar reconocimiento</button>
+      </div>
+      <p id="vosk-result" class="result" aria-live="polite">Texto reconocido: —</p>
+      <p id="vosk-partial" class="small" aria-live="polite">Escucha: —</p>
+      <p id="vosk-status" class="status" role="status" aria-live="polite">Modelo sin cargar.</p>
+    </section>
+
+    <section class="card" aria-labelledby="tts-title">
+      <h2 id="tts-title">3 · Voz de WallPanel</h2>
+      <p>
+        En la tablet usa <code>127.0.0.1</code>. Desde el PC, abre esta página en
+        <code>http://localhost</code> y usa la IP local de la tablet. El navegador no puede
+        leer la respuesta de esta petición; confirma el resultado escuchando si WallPanel
+        dice «Hola familia».
+      </p>
+      <label for="tablet-host">IP o nombre local de WallPanel (puerto 2971)</label>
+      <input id="tablet-host" type="text" inputmode="url" autocomplete="url" value="127.0.0.1">
+      <div class="controls">
+        <button id="tts-send" type="button">Enviar «Hola familia»</button>
+      </div>
+      <p id="tts-status" class="status" role="status" aria-live="polite">Sin probar.</p>
+    </section>
+
+    <section class="card" aria-labelledby="api-title">
+      <h2 id="api-title">4 · APIs externas</h2>
+      <p>Consulta una temperatura actual de Madrid y una emisora de España.</p>
+      <div class="controls">
+        <button id="api-check" type="button">Probar APIs</button>
+      </div>
+      <p id="weather-result" class="result" aria-live="polite">Open-Meteo: sin probar.</p>
+      <p id="radio-result" class="result" aria-live="polite">radio-browser: sin probar.</p>
+    </section>
+  </main>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+
+    function setStatus(element, message, kind = "info") {
+      element.textContent = message;
+      element.className = `status ${kind}`;
+    }
+
+    function describeError(error) {
+      const name = error && error.name ? `${error.name}: ` : "";
+      const message = error && error.message ? error.message : String(error);
+      return name + message;
+    }
+
+    let micStream = null;
+    let micContext = null;
+    let micSource = null;
+    let micAnalyser = null;
+    let micFrame = 0;
+
+    function stopMeter() {
+      if (micFrame) cancelAnimationFrame(micFrame);
+      micFrame = 0;
+      if (micSource) micSource.disconnect();
+      micSource = null;
+      if (micStream) micStream.getTracks().forEach((track) => track.stop());
+      micStream = null;
+      if (micContext && micContext.state !== "closed") {
+        const closing = micContext.close();
+        closing.catch((error) => setStatus($("mic-status"), `Error al cerrar el audio: ${describeError(error)}`, "error"));
+      }
+      micContext = null;
+      micAnalyser = null;
+      $("mic-meter").style.width = "0";
+      document.querySelector(".meter").setAttribute("aria-valuenow", "0");
+      $("mic-start").disabled = false;
+      $("mic-stop").disabled = true;
+    }
+
+    function drawMeter() {
+      if (!micAnalyser) return;
+      const samples = new Uint8Array(micAnalyser.fftSize);
+      micAnalyser.getByteTimeDomainData(samples);
+      let sum = 0;
+      for (const sample of samples) {
+        const normalized = (sample - 128) / 128;
+        sum += normalized * normalized;
+      }
+      const level = Math.min(100, Math.round(Math.sqrt(sum / samples.length) * 400));
+      $("mic-meter").style.width = `${level}%`;
+      document.querySelector(".meter").setAttribute("aria-valuenow", String(level));
+      micFrame = requestAnimationFrame(drawMeter);
+    }
+
+    $("mic-start").addEventListener("click", async () => {
+      if (!window.isSecureContext) {
+        setStatus($("mic-status"), "No disponible: abre la página por HTTPS o desde localhost en este dispositivo.", "error");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setStatus($("mic-status"), "Este navegador no ofrece getUserMedia().", "error");
+        return;
+      }
+      $("mic-start").disabled = true;
+      setStatus($("mic-status"), "Solicitando permiso de micrófono…");
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          video: false,
+          audio: { channelCount: 1, sampleRate: { ideal: 16000 } }
+        });
+        micContext = new AudioContext();
+        await micContext.resume();
+        micSource = micContext.createMediaStreamSource(micStream);
+        micAnalyser = micContext.createAnalyser();
+        micAnalyser.fftSize = 1024;
+        micSource.connect(micAnalyser);
+        $("mic-stop").disabled = false;
+        setStatus($("mic-status"), "Micrófono activo. Habla para ver moverse el medidor.", "success");
+        drawMeter();
+      } catch (error) {
+        stopMeter();
+        setStatus($("mic-status"), `No se pudo activar el micrófono: ${describeError(error)}`, "error");
+      }
+    });
+
+    $("mic-stop").addEventListener("click", () => {
+      stopMeter();
+      setStatus($("mic-status"), "Micrófono parado.");
+    });
+
+    const modelUrlInput = $("model-url");
+    const modelLoadButton = $("model-load");
+    let voskModel = null;
+    let recognizer = null;
+    let voskStream = null;
+    let voskContext = null;
+    let voskSource = null;
+    let recognizerNode = null;
+    let recognitionStartedAt = 0;
+    let firstResultShown = false;
+
+    function loadVoskLibrary() {
+      if (window.Vosk) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/vosk-browser@0.0.5/dist/vosk.js";
+        script.onload = () => {
+          if (window.Vosk) resolve();
+          else reject(new Error("El script se cargó, pero no creó el objeto Vosk."));
+        };
+        script.onerror = () => reject(new Error("No se pudo descargar vosk-browser desde jsDelivr."));
+        document.head.append(script);
+      });
+    }
+
+    modelLoadButton.addEventListener("click", async () => {
+      const modelUrl = modelUrlInput.value.trim();
+      if (!modelUrl) {
+        setStatus($("vosk-status"), "Introduce la URL del modelo .tar.gz.", "error");
+        return;
+      }
+      modelLoadButton.disabled = true;
+      setStatus($("vosk-status"), "Cargando la biblioteca y descargando el modelo; puede tardar…");
+      try {
+        await loadVoskLibrary();
+        voskModel = await window.Vosk.createModel(modelUrl);
+        $("vosk-start").disabled = false;
+        setStatus($("vosk-status"), "Modelo cargado. Pulsa «Empezar reconocimiento» y di una frase corta.", "success");
+      } catch (error) {
+        modelLoadButton.disabled = false;
+        setStatus($("vosk-status"), `No se pudo cargar Vosk: ${describeError(error)}`, "error");
+      }
+    });
+
+    async function stopRecognition() {
+      if (recognizerNode) {
+        recognizerNode.disconnect();
+        recognizerNode.onaudioprocess = null;
+        recognizerNode = null;
+      }
+      if (voskSource) voskSource.disconnect();
+      voskSource = null;
+      if (voskStream) voskStream.getTracks().forEach((track) => track.stop());
+      voskStream = null;
+      if (recognizer) recognizer.remove();
+      recognizer = null;
+      if (voskContext && voskContext.state !== "closed") await voskContext.close();
+      voskContext = null;
+      $("vosk-start").disabled = !voskModel;
+      $("vosk-stop").disabled = true;
+    }
+
+    $("vosk-start").addEventListener("click", async () => {
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setStatus($("vosk-status"), "El reconocimiento necesita micrófono y un origen seguro HTTPS/localhost.", "error");
+        return;
+      }
+      $("vosk-start").disabled = true;
+      setStatus($("vosk-status"), "Solicitando permiso de micrófono…");
+      try {
+        voskStream = await navigator.mediaDevices.getUserMedia({
+          video: false,
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            channelCount: 1,
+            sampleRate: { ideal: 16000 }
+          }
+        });
+        voskContext = new AudioContext();
+        await voskContext.resume();
+        recognizer = new voskModel.KaldiRecognizer();
+        firstResultShown = false;
+        recognitionStartedAt = performance.now();
+        recognizer.on("partialresult", (message) => {
+          $("vosk-partial").textContent = `Escucha: ${message.result.partial || "…"}`;
+        });
+        recognizer.on("result", (message) => {
+          const text = message.result.text || "";
+          if (!text) return;
+          $("vosk-result").textContent = `Texto reconocido: ${text}`;
+          if (!firstResultShown) {
+            firstResultShown = true;
+            const elapsed = Math.round(performance.now() - recognitionStartedAt);
+            setStatus($("vosk-status"), `Primer resultado en ${elapsed} ms desde que empezó la escucha (incluye el tiempo hablado).`, "success");
+          }
+        });
+        voskSource = voskContext.createMediaStreamSource(voskStream);
+        recognizerNode = voskContext.createScriptProcessor(4096, 1, 1);
+        recognizerNode.onaudioprocess = (event) => {
+          try {
+            recognizer.acceptWaveform(event.inputBuffer);
+            for (let channel = 0; channel < event.outputBuffer.numberOfChannels; channel++) {
+              event.outputBuffer.getChannelData(channel).fill(0);
+            }
+          } catch (error) {
+            setStatus($("vosk-status"), `Error procesando audio: ${describeError(error)}`, "error");
+          }
+        };
+        voskSource.connect(recognizerNode);
+        recognizerNode.connect(voskContext.destination);
+        $("vosk-stop").disabled = false;
+        setStatus($("vosk-status"), "Escuchando. Di una frase corta en español y espera el resultado.", "success");
+      } catch (error) {
+        try {
+          await stopRecognition();
+        } catch (cleanupError) {
+          setStatus($("vosk-status"), `Error: ${describeError(error)}. También falló la limpieza: ${describeError(cleanupError)}`, "error");
+          return;
+        }
+        setStatus($("vosk-status"), `No se pudo iniciar el reconocimiento: ${describeError(error)}`, "error");
+      }
+    });
+
+    $("vosk-stop").addEventListener("click", async () => {
+      try {
+        await stopRecognition();
+        setStatus($("vosk-status"), "Reconocimiento parado; el modelo permanece cargado.", "info");
+      } catch (error) {
+        setStatus($("vosk-status"), `No se pudo cerrar el reconocimiento: ${describeError(error)}`, "error");
+      }
+    });
+
+    const tabletHostInput = $("tablet-host");
+    try {
+      tabletHostInput.value = localStorage.getItem("tablon-h0-wallpanel-host") || "127.0.0.1";
+    } catch (error) {
+      setStatus($("tts-status"), `No se pudo leer el host guardado: ${describeError(error)}`, "error");
+    }
+
+    $("tts-send").addEventListener("click", async () => {
+      const host = tabletHostInput.value.trim();
+      if (!host || !/^[a-zA-Z0-9.-]+$/.test(host)) {
+        setStatus($("tts-status"), "Introduce solo una IP o nombre de host, sin protocolo ni ruta.", "error");
+        return;
+      }
+      try {
+        localStorage.setItem("tablon-h0-wallpanel-host", host);
+      } catch (error) {
+        setStatus($("tts-status"), `No se pudo guardar el host: ${describeError(error)}`, "error");
+        return;
+      }
+      $("tts-send").disabled = true;
+      setStatus($("tts-status"), "Enviando petición; el navegador no puede confirmar que WallPanel la aceptó…");
+      try {
+        await fetch(`http://${host}:2971/api/command`, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({ speak: "Hola familia" })
+        });
+        setStatus($("tts-status"), "Petición enviada sin confirmación HTTP. Comprueba si la tablet dice «Hola familia».", "success");
+      } catch (error) {
+        setStatus($("tts-status"), `El navegador no pudo enviar la petición: ${describeError(error)}`, "error");
+      } finally {
+        $("tts-send").disabled = false;
+      }
+    });
+
+    async function testWeather() {
+      const output = $("weather-result");
+      output.textContent = "Open-Meteo: consultando…";
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=40.4168&longitude=-3.7038&current=temperature_2m&timezone=Europe%2FMadrid";
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        const temperature = data.current && data.current.temperature_2m;
+        if (!Number.isFinite(temperature)) throw new Error("La respuesta no incluye temperatura actual.");
+        output.textContent = `Open-Meteo: Madrid ${temperature} ${data.current_units.temperature_2m} · ${data.current.time}`;
+      } catch (error) {
+        output.textContent = `Open-Meteo: error — ${describeError(error)}`;
+      }
+    }
+
+    async function testRadio() {
+      const output = $("radio-result");
+      output.textContent = "radio-browser: consultando…";
+      try {
+        const response = await fetch("https://de1.api.radio-browser.info/json/stations/bycountryexact/Spain?limit=1&hidebroken=true");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const stations = await response.json();
+        if (!Array.isArray(stations) || !stations[0] || !stations[0].name) {
+          throw new Error("La respuesta no contiene una emisora.");
+        }
+        output.textContent = `radio-browser: ${stations[0].name} · ${stations[0].country || "España"}`;
+      } catch (error) {
+        output.textContent = `radio-browser: error — ${describeError(error)}`;
+      }
+    }
+
+    $("api-check").addEventListener("click", () => {
+      void testWeather();
+      void testRadio();
+    });
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@
 
 | ID | Tarea | Hito | Estado |
 |---|---|---|---|
-| T0 | Página y plan de pruebas H0 (`test-h0.html`) | H0 | PENDIENTE |
+| T0 | Página y plan de pruebas H0 (`test-h0.html`) | H0 | EN VERIFICACIÓN HUMANA |
 | T1 | Esqueleto del repo + CI Pages (`deploy.yml`) | H1 (½) | PENDIENTE |
 | T2 | Reloj + clima Open-Meteo | H1 | PENDIENTE |
 | T3 | IndexedDB + pantallas + export/import | H2 | PENDIENTE |
@@ -27,7 +27,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-Ejecutar `/t0-pruebas` y completar H0 en la tablet (1–2 h, manual) usando `test-h0.html` y `docs/plan-de-pruebas-H0.md`. Si H0 pasa, registrar los resultados y marcar T0 como HECHA antes de lanzar `/maestro`; si T0 sigue PENDIENTE, `/maestro` la volverá a seleccionar. Después, `/maestro` ejecuta T1 (una tarea por sesión).
+Completar H0 en la tablet (1–2 h, manual) usando `test-h0.html` y `docs/plan-de-pruebas-H0.md`; registrar fecha, resultado y notas. T0 está EN VERIFICACIÓN HUMANA. La prueba Vosk incluida usa modelo 0.3 como comprobación provisional, no el objetivo 0.42. Cuando H0 esté aprobado, marcar T0 como HECHA antes de lanzar `/maestro`; si T0 sigue PENDIENTE, `/maestro` la volverá a seleccionar. Después, `/maestro` ejecuta T1 (una tarea por sesión).
 
 ## Registro de sesiones
 
