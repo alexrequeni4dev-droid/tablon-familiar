@@ -33,3 +33,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - Autorizado por el usuario avanzar tareas no vocales antes de cerrar H0/T1; Vosk y verificaciones de kiosco/pantalla/visual quedan pendientes antes de H3 o despliegue final. T2 en curso.
 - T2: añadido reloj en es-ES y tarjeta de tiempo con previsión horaria, máximas/mínimas, probabilidad de lluvia y calidad del aire europea; refresco cada 30 minutos y atribución Open-Meteo/CAMS. Pendiente verificación humana en la tablet.
 - T2: corregida la altura de la tarjeta y los márgenes de temperatura/descripción tras revisar la captura de escritorio.
+- T2: la fecha conserva minúsculas naturales de `es-ES` (día y mes).

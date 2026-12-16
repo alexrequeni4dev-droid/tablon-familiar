@@ -123,7 +123,6 @@ h1 {
   margin: 10px 0 0;
   color: var(--ink2);
   font-size: clamp(1.1rem, 2vw, 1.45rem);
-  text-transform: capitalize;
 }
 
 .clima-card {
