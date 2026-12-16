@@ -1,0 +1,11 @@
+# CHANGELOG — Tablón Familiar
+
+Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, `fix`, `docs`, `test`, `chore`). El agente lo mantiene; el humano lo revisa.
+
+## [v0 — pre-H0] · 2026-12-16
+
+### docs
+- Documentación de diseño y plan (00–06), render de referencia y kit de prompts VS Code/Copilot (05).
+
+### chore
+- `vscode-kit/`: constitución (`copilot-instructions.md`), prompts de tarea (T0–T6 + maestro + plantilla), `CONTEXT.md` inicial y este changelog.

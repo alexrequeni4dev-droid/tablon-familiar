@@ -1,0 +1,12 @@
+# Configuración local con datos personales: nunca al repositorio
+config.js
+tools/config.local.ps1
+
+# El modelo Vosk pesa 39 MB: mejor descargarlo al arrancar o usar CDN
+# (descomenta la línea siguiente si decides no versionarlo)
+# models/
+
+# Sistema / editor
+Thumbs.db
+.DS_Store
+*.swp
