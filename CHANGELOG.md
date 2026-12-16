@@ -29,3 +29,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - Ruta de WallPanel contrastada con su código fuente: el ajuste se llama «HTTP Settings» → «REST API»; versión instalada no verificada.
 - Tras activar la API REST, el puerto 2971 abre; el usuario confirma que se oyó la prueba desde el PC y desde la página H0.
 - Añadido indicador de búferes/nivel de audio para diagnosticar Vosk sin parciales.
+- Diagnóstico Vosk en tablet: entran búferes con nivel variable, pero siguen sin aparecer parciales; captura no parece el bloqueo.

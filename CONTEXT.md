@@ -27,7 +27,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T1: GitHub Actions está verde y Pages sirve la raíz y `test-h0.html` por HTTPS; falta confirmar visualmente el marco en la tablet. T0 sigue EN VERIFICACIÓN HUMANA: micrófono, APIs y TTS aprobados; la tablet no muestra parciales Vosk aunque el estado llega a «Escuchando». `test-h0.html` ahora muestra el número de búferes de audio recibidos y un nivel aproximado para localizar si el fallo está antes o después del reconocedor. Kiosco y pantalla siguen sin resultado comunicado. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras haya pruebas pendientes o fallos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
+T1: GitHub Actions está verde y Pages sirve la raíz y `test-h0.html` por HTTPS; falta confirmar visualmente el marco en la tablet. T0 sigue EN VERIFICACIÓN HUMANA: micrófono, APIs y TTS aprobados; Vosk inicia y recibe búferes con nivel variable, pero no produce parciales. La captura no parece ser el bloqueo; queda decidir si validar el plan B Chrome fijado + Web Speech API o continuar aislando modelo/motor. Kiosco y pantalla siguen sin resultado comunicado. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras haya pruebas pendientes o fallos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
 
 ## Registro de sesiones
 
