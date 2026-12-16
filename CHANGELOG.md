@@ -20,3 +20,6 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### fix
 - Corregido el detector pre-push para que no marque ejemplos de `Bearer` ni prefijos documentados como credenciales.
+
+### docs
+- Registrada la configuración de Pages con fuente GitHub Actions; el nuevo despliegue de T1 está pendiente de verificación.
