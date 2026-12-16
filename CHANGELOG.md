@@ -17,3 +17,6 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### feat
 - T1: añadido el marco HTML, la configuración de ejemplo, la paleta CSS, los módulos vacíos previstos y el workflow de validación/despliegue en Pages.
+
+### fix
+- Corregido el detector pre-push para que no marque ejemplos de `Bearer` ni prefijos documentados como credenciales.

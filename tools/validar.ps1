@@ -13,12 +13,20 @@ $falla = $false
 Write-Host ""
 Write-Host "=== Validar: Tablon Familiar ===" -ForegroundColor Cyan
 
-# 1) Secretos en el arbol de trabajo (nunca en el repo: regla 3 de la constitucion)
-$patrones = @("sk-or-v1-","nvapi-","gsk_","AIza","ghp_","xoxb-","Bearer ")
+# 1) Valores con formato de credencial en el arbol de trabajo.
+$patrones = @(
+    'sk-or-v1-[A-Za-z0-9_-]+',
+    'nvapi-[A-Za-z0-9_-]+',
+    'gsk_[A-Za-z0-9_-]+',
+    'AIza[A-Za-z0-9_-]+',
+    'ghp_[A-Za-z0-9_]+',
+    'xoxb-[A-Za-z0-9-]+',
+    'Bearer\s+[A-Za-z0-9._~+/-]+=*'
+)
 $hallados = Get-ChildItem -Path $raiz -Recurse -File -Force |
     Where-Object { $_.FullName -notmatch '\\\.git\\|node_modules|\\models\\' } |
     Where-Object { $_.Extension -in ".md",".js",".html",".css",".ps1",".json",".yml",".yaml",".txt" } |
-    Select-String -Pattern $patrones -SimpleMatch
+    Select-String -Pattern $patrones
 if ($hallados -and $hallados.Count -gt 0) {
     Write-Host "[X] Posibles secretos encontrados:" -ForegroundColor Red
     $hallados | ForEach-Object { Write-Host ("    {0}:{1}: {2}" -f $_.Path, $_.LineNumber, $_.Line.Trim()) -ForegroundColor Red }

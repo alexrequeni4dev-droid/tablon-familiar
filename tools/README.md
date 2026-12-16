@@ -36,7 +36,7 @@ git add -A ; git commit -m "feat(T2): ..." ; git push
 | Script | Qué hace | Ejemplo |
 |---|---|---|
 | `preparar-repo.ps1` | Crea la estructura de carpetas (03 §2) y coloca cada entregable en su sitio (docs, render, tools, vscode-kit → raíz y .github). No sobrescribe salvo `-Sobrescribir`; al acabar imprime los comandos git exactos | `.\preparar-repo.ps1 -Origen C:\Descargas\tablon-familiar` |
-| `validar.ps1` | Guardián pre-push: secretos en el árbol (sk-or-v1-, nvapi-, gsk_, AIza...), `config.js`/`config.local.ps1` fuera de git, docs presentes, sintaxis JS y referencias HTML (delega en `validar.js` si hay Node). Sale con código 1 si algo falla | `.\validar.ps1` |
+| `validar.ps1` | Guardián pre-push: detecta valores con formato de credencial (no menciones de prefijos), verifica `config.js`/`config.local.ps1` fuera de git y comprueba docs, sintaxis JS y referencias HTML (delega en `validar.js` si hay Node). Sale con código 1 si algo falla | `.\validar.ps1` |
 | `validar.js` | Motor sin dependencias de `validar.ps1`: valida cada `.js` como módulo ES (copia temporal a `.mjs` + `node --check`, sin ejecutar nada) y detecta referencias rotas de `index.html` | `node tools\validar.js` |
 | `estado.ps1` | Ping + puerto REST + URL de Pages (+ prueba de voz con `-Voz`) | `.\estado.ps1 -Voz` |
 | `recargar.ps1` | Recarga el tablón tras un `git push`; con `-Cache` limpia caché y relanza WallPanel | `.\recargar.ps1 -Cache` |

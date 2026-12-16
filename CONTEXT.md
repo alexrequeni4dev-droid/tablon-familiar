@@ -3,7 +3,7 @@
 > El agente lee este archivo al empezar cada tarea y lo actualiza al terminar. Si está desactualizado, el proyecto va a la deriva: mantenlo al día. Borrar filas de "Registro de sesiones" con más de un mes: el historial fino vive en CHANGELOG.md y en git.
 
 **Actualizado:** 2026-12-16
-**Fase:** H0 en verificación humana; T1 preparado localmente, publicación Pages pendiente.
+**Fase:** H0 en verificación humana; T1 en verificación de Actions/Pages.
 **Repo objetivo:** `tablon-familiar` (GitHub, público, Pages): https://github.com/alexrequeni4dev-droid/tablon-familiar — URL publicada: https://alexrequeni4dev-droid.github.io/tablon-familiar/
 
 ## Tareas
@@ -27,7 +27,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T0 sigue EN VERIFICACIÓN HUMANA: la carga y las APIs se comprobaron en la tablet; micrófono y Vosk siguen pendientes de HTTPS. T1 está preparado localmente; falta push a `main`, configurar Pages con fuente "GitHub Actions" si aún no está configurado y comprobar Actions/URL. El workflow hace validación estática con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras falten pruebas.
+T0 sigue EN VERIFICACIÓN HUMANA: la carga y las APIs se comprobaron en la tablet; micrófono y Vosk siguen pendientes de HTTPS. T1 requiere confirmar que Actions y Pages publican el marco; configura Pages con fuente "GitHub Actions" si aún no está configurado y usa la URL HTTPS para repetir micrófono/Vosk. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push ya busca valores con formato de credencial y no marca prefijos sueltos documentados. No iniciar T2 hasta que T1 esté aceptado y H0 quede aprobado; mantener T0 sin marcar HECHA mientras falten pruebas.
 
 ## Registro de sesiones
 
