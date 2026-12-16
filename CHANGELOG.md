@@ -34,3 +34,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - T2: añadido reloj en es-ES y tarjeta de tiempo con previsión horaria, máximas/mínimas, probabilidad de lluvia y calidad del aire europea; refresco cada 30 minutos y atribución Open-Meteo/CAMS. Pendiente verificación humana en la tablet.
 - T2: corregida la altura de la tarjeta y los márgenes de temperatura/descripción tras revisar la captura de escritorio.
 - T2: la fecha conserva minúsculas naturales de `es-ES` (día y mes).
+- T2: verificación humana aprobada en tablet; ciudad real se configurará de forma privada en T6, sin publicarla en el repo.
