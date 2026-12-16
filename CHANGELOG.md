@@ -27,4 +27,5 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - Registrados resultados H0 comunicados por el usuario: micrófono y APIs aprobados; TTS y Vosk fallidos; kiosco y pantalla pendientes.
 - Diagnóstico TTS: la tablet responde al ping desde el PC, pero su puerto REST 2971 está cerrado; la voz directa aún no se ha probado.
 - Ruta de WallPanel contrastada con su código fuente: el ajuste se llama «HTTP Settings» → «REST API»; versión instalada no verificada.
-- Tras activar la API REST, el puerto 2971 abre y `estado.ps1 -Voz` envía la frase sin error; pendientes confirmación auditiva y prueba TTS en navegador.
+- Tras activar la API REST, el puerto 2971 abre; el usuario confirma que se oyó la prueba desde el PC y desde la página H0.
+- Añadido indicador de búferes/nivel de audio para diagnosticar Vosk sin parciales.
