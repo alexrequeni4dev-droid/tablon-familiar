@@ -29,6 +29,10 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización cada 30 minutos; el usuario confirmó que hora y datos se ven legibles y cargan en la tablet. La app aún usa Zaragoza del archivo de ejemplo: la localidad real no se guarda en el repo público y se configurará de forma privada en T6, dentro de IndexedDB. El usuario autorizó iniciar tareas no vocales con T0/T1 aún en verificación: Vosk, kiosco, pantalla de 8 h y revisión visual de T1 quedan aplazados hasta antes de H3/despliegue final. T0 mantiene micrófono, APIs y TTS aprobados; Vosk recibe búferes con nivel variable, pero no produce parciales. T3 implementa IndexedDB, agenda por miembro, eventos próximos, compra, metas y copias JSON. Validaciones locales: `node tools/validar.js`, `git diff --check`; navegador a 1280×800 sin errores JS, alta de reunión con aviso, repetición semanal, compra y metas con saldo; recarga conserva los datos; exportar/importar restaura la copia y rechaza una copia incompleta sin alterar datos. En tablet el usuario confirma añadir y tachar compra, crear/completar meta y añadir un evento familiar para el domingo. Se mantiene «0 EVENTOS» en «Hoy» cuando no hay eventos en la fecha actual; el usuario confirma esa semántica. T3 sigue EN VERIFICACIÓN HUMANA: falta confirmar legibilidad a distancia, export/import y persistencia tras reinicio eléctrico. No iniciar T6 ni T4 todavía. Pages y Actions siguen activos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
 
+## Estado H0-5
+
+Causa del fallo de Vosk verificada en `vosk-browser@0.0.5/dist/vosk.js`: el constructor necesita la tasa de muestreo; omitirla da `undefined`, embind lanza `TypeError` y el worker no crea el reconocedor. Los chunks siguientes se descartan y el error retornado no se muestra en la página. `test-h0.html` pasa ahora `voskContext.sampleRate` (igual a la tasa de los `AudioBuffer` procesados) y avisa si hay búferes con voz sin parciales. La corrección aún requiere re-test humano en la tablet; H0-5 no está aprobado.
+
 ## Registro de sesiones
 
 | Fecha | Tarea | Resultado | Commit |
@@ -38,3 +42,4 @@ T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización 
 | 2026-12-16 | fix pre-push | Detector ajustado; falsos positivos eliminados | `a341729` |
 | 2026-12-17 | T2 | Reloj y clima publicados; usuario confirma lectura y datos. Ubicación real diferida a T6 privado | `33566b1` |
 | 2026-12-17 | T3 | Pruebas locales aprobadas; compra, meta y evento domingo comprobados en tablet; copia y reinicio pendientes | — |
+| 2026-12-17 | fix T0 | Causa Vosk confirmada en el dist 0.0.5; corrección con sampleRate real e instrumentación local; re-test en tablet pendiente | — |

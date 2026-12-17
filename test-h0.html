@@ -292,6 +292,9 @@
     let recognitionStartedAt = 0;
     let firstResultShown = false;
     let audioBufferCount = 0;
+    let partialSeen = false;
+    let buffersWithVoice = 0;
+    let avisoSinParciales = false;
 
     function loadVoskLibrary() {
       if (window.Vosk) return Promise.resolve();
@@ -341,6 +344,9 @@
       if (voskContext && voskContext.state !== "closed") await voskContext.close();
       voskContext = null;
       audioBufferCount = 0;
+      partialSeen = false;
+      buffersWithVoice = 0;
+      avisoSinParciales = false;
       $("vosk-meter").style.width = "0";
       $("vosk-meter-container").setAttribute("aria-valuenow", "0");
       $("vosk-audio-status").textContent = "Entrada de audio: parada.";
@@ -367,10 +373,16 @@
         });
         voskContext = new AudioContext();
         await voskContext.resume();
-        recognizer = new voskModel.KaldiRecognizer();
+        // FIX VOSK: sampleRate es OBLIGATORIO. Con undefined, el puente WASM
+        // (embind) lanza TypeError dentro del worker, el reconocedor nunca se
+        // registra y cada búfer se descarta en silencio («Recognizer not ready,
+        // ignoring»). Se pasa la tasa real del AudioContext: es la misma que
+        // viaja en cada AudioBuffer (acceptWaveform lee buffer.sampleRate).
+        recognizer = new voskModel.KaldiRecognizer(voskContext.sampleRate);
         firstResultShown = false;
         recognitionStartedAt = performance.now();
         recognizer.on("partialresult", (message) => {
+          partialSeen = true;
           $("vosk-partial").textContent = `Escucha: ${message.result.partial || "…"}`;
         });
         recognizer.on("result", (message) => {
@@ -396,7 +408,12 @@
             audioBufferCount++;
             $("vosk-meter").style.width = `${level}%`;
             $("vosk-meter-container").setAttribute("aria-valuenow", String(level));
-            $("vosk-audio-status").textContent = `Búferes recibidos: ${audioBufferCount} · nivel de entrada: ${level}/100`;
+            $("vosk-audio-status").textContent = `Entrada de audio: ${voskContext.sampleRate} Hz · búferes: ${audioBufferCount} · nivel: ${level}/100`;
+            if (level > 12) buffersWithVoice++;
+            if (!avisoSinParciales && audioBufferCount >= 120 && buffersWithVoice >= 20 && !partialSeen && !firstResultShown) {
+              avisoSinParciales = true;
+              setStatus($("vosk-status"), "Aviso: ~10 s de audio con voz y ningún parcial. El reconocedor no se creó bien: revisa la consola (F12 en PC) y docs/nota-fix-vosk.md.", "error");
+            }
             recognizer.acceptWaveform(event.inputBuffer);
             for (let channel = 0; channel < event.outputBuffer.numberOfChannels; channel++) {
               event.outputBuffer.getChannelData(channel).fill(0);
@@ -408,7 +425,7 @@
         voskSource.connect(recognizerNode);
         recognizerNode.connect(voskContext.destination);
         $("vosk-stop").disabled = false;
-        setStatus($("vosk-status"), "Escuchando. Di una frase corta en español y espera el resultado.", "success");
+        setStatus($("vosk-status"), `Escuchando a ${voskContext.sampleRate} Hz. Di una frase corta en español y espera el resultado.`, "success");
       } catch (error) {
         try {
           await stopRecognition();
