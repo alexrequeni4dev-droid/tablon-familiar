@@ -117,10 +117,12 @@ function crearFilaEvento(ocurrencia, mostrarFecha) {
   return fila;
 }
 
-function crearTarjetaMiembro(persona, ocurrencias) {
+function crearTarjetaMiembro(persona, ocurrencias, proximo) {
   const tarjeta = document.createElement("section");
   tarjeta.className = "tarjeta-miembro";
   tarjeta.style.setProperty("--color-miembro", colorMiembro(persona.id));
+  const franja = document.createElement("div");
+  franja.className = "franja-miembro";
   const cabecera = document.createElement("div");
   cabecera.className = "cabecera-miembro";
   const inicial = document.createElement("span");
@@ -128,7 +130,15 @@ function crearTarjetaMiembro(persona, ocurrencias) {
   inicial.textContent = (persona.apodo || persona.nombre || "?").slice(0, 1).toUpperCase();
   const nombre = document.createElement("h4");
   nombre.textContent = persona.nombre;
-  cabecera.append(inicial, nombre);
+  const subtitulo = document.createElement("p");
+  subtitulo.className = "subtitulo-miembro";
+  subtitulo.textContent = ocurrencias.length
+    ? `${ocurrencias.length} ${ocurrencias.length === 1 ? "EVENTO" : "EVENTOS"} HOY`
+    : "SIN EVENTOS";
+  const identidad = document.createElement("div");
+  identidad.className = "identidad-miembro";
+  identidad.append(nombre, subtitulo);
+  cabecera.append(inicial, identidad);
 
   const lista = document.createElement("ul");
   lista.className = "eventos-miembro";
@@ -144,7 +154,20 @@ function crearTarjetaMiembro(persona, ocurrencias) {
     vacio.textContent = "Sin eventos hoy";
     lista.append(vacio);
   }
-  tarjeta.append(cabecera, lista);
+
+  const chip = document.createElement("div");
+  chip.className = "chip-proximo";
+  const etiqueta = document.createElement("span");
+  etiqueta.textContent = proximo ? "PRÓXIMO" : "SIN PRÓXIMOS EVENTOS";
+  chip.append(etiqueta);
+  if (proximo) {
+    const detalle = document.createElement("strong");
+    const fecha = FECHA_FORMATTER.format(proximo.fecha);
+    const hora = proximo.todoElDia ? "Todo el día" : HORA_FORMATTER.format(proximo.fecha);
+    detalle.textContent = `${proximo.evento.titulo} · ${fecha} · ${hora}`;
+    chip.append(detalle);
+  }
+  tarjeta.append(franja, cabecera, lista, chip);
   return tarjeta;
 }
 
@@ -173,20 +196,16 @@ function renderizar() {
   contador.textContent = `${deHoy.length} ${deHoy.length === 1 ? "EVENTO" : "EVENTOS"}`;
 
   const agendaHoy = document.getElementById("agenda-hoy");
-  const grupos = personas.map((persona) => ({
-    persona,
-    eventos: deHoy.filter((ocurrencia) => ocurrencia.evento.miembro === persona.id)
-  }));
-  const eventosCasa = deHoy.filter((ocurrencia) => ocurrencia.evento.miembro === "casa");
-  if (eventosCasa.length) {
-    grupos.push({
-      persona: { id: "casa", nombre: "Toda la familia", apodo: "TF" },
-      eventos: eventosCasa
-    });
-  }
-  agendaHoy.replaceChildren(...grupos.map((grupo) =>
-    crearTarjetaMiembro(grupo.persona, grupo.eventos)
-  ));
+  const grupos = personas.map((persona) => {
+    const propios = deHoy.filter((ocurrencia) =>
+      ocurrencia.evento.miembro === persona.id || ocurrencia.evento.miembro === "casa"
+    );
+    const proximo = siguientes.find((ocurrencia) =>
+      ocurrencia.evento.miembro === persona.id || ocurrencia.evento.miembro === "casa"
+    );
+    return crearTarjetaMiembro(persona, propios, proximo);
+  });
+  agendaHoy.replaceChildren(...grupos);
 
   const listaProximos = document.getElementById("lista-proximos");
   listaProximos.replaceChildren();
@@ -211,15 +230,14 @@ function renderizar() {
   const minutos = Math.max(0, Math.ceil((siguiente.fecha - ahora) / 60000));
   document.getElementById("banner-titulo").textContent = siguiente.evento.titulo;
   document.getElementById("banner-miembro").textContent =
-    `${nombreMiembro(siguiente.evento.miembro)} · ${siguiente.todoElDia ? "Todo el día" : HORA_FORMATTER.format(siguiente.fecha)}`;
+    `${nombreMiembro(siguiente.evento.miembro)} · ${FECHA_FORMATTER.format(siguiente.fecha)}`;
   document.getElementById("banner-hora").textContent =
-    FECHA_FORMATTER.format(siguiente.fecha);
-  document.getElementById("banner-cuenta").textContent =
-    minutos < 60 ? `Faltan ${minutos} min` : `Faltan ${Math.floor(minutos / 60)} h ${minutos % 60} min`;
+    siguiente.todoElDia ? "Todo el día" : HORA_FORMATTER.format(siguiente.fecha);
+  document.getElementById("banner-cuenta").textContent = String(minutos);
   const aviso = Number(siguiente.evento.aviso) || 0;
   const salida = document.getElementById("banner-salida");
   if (aviso > 0 && minutos <= aviso) {
-    salida.textContent = minutos === 0 ? "ES AHORA" : `SAL EN ${minutos} MIN`;
+    salida.textContent = minutos === 0 ? "ES AHORA" : `SALIR EN ${minutos} MIN`;
     salida.hidden = false;
   } else {
     salida.textContent = "";

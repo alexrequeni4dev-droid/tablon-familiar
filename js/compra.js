@@ -40,8 +40,19 @@ function crearArticulo(articulo) {
 
 function renderizar() {
   const pendientes = articulos.filter((articulo) => !articulo.comprado);
-  document.getElementById("contador-compra").textContent =
-    `${pendientes.length} PENDIENTE${pendientes.length === 1 ? "" : "S"}`;
+  const contador = String(pendientes.length);
+  const resumen = document.getElementById("contador-compra");
+  resumen.textContent = contador;
+  resumen.setAttribute(
+    "aria-label",
+    `${contador} ${pendientes.length === 1 ? "artículo pendiente" : "artículos pendientes"}`
+  );
+  const insignia = document.getElementById("nav-contador-compra");
+  insignia.textContent = contador;
+  insignia.setAttribute(
+    "aria-label",
+    `${contador} ${pendientes.length === 1 ? "artículo pendiente" : "artículos pendientes"}`
+  );
   const lista = document.getElementById("lista-compra");
   const ordenados = [...articulos].sort((a, b) =>
     Number(Boolean(a.comprado)) - Number(Boolean(b.comprado)) ||

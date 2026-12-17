@@ -10,16 +10,29 @@
 </head>
 <body>
   <div class="app">
-    <header class="cabecera">
-      <div class="marca" aria-hidden="true">TF</div>
-      <div>
-        <p class="sobretitulo">EN FAMILIA</p>
-        <h1>Tablón Familiar</h1>
-      </div>
-    </header>
+    <nav class="nav-lateral" aria-label="Secciones del tablón">
+      <a class="marca" href="#contenido" aria-label="Tablón Familiar, inicio">TF</a>
+      <a class="enlace-nav activo" href="#agenda-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5"/></svg>
+        <span>Hoy</span>
+      </a>
+      <a class="enlace-nav" href="#proximos-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Semana</span>
+      </a>
+      <a class="enlace-nav" href="#compra-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.6 12.5h12.2l2.2-8.5H7.1"/></svg>
+        <span>Compra</span>
+        <span id="nav-contador-compra" class="nav-badge" aria-label="Artículos pendientes">0</span>
+      </a>
+      <a class="enlace-nav" href="#metas-panel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3v6a5.5 5.5 0 0 0 11 0V3M4 12v1a8 8 0 0 0 16 0v-1M12 20v2"/></svg>
+        <span>Metas</span>
+      </a>
+    </nav>
 
-    <main id="contenido">
-      <section class="resumen-dia" aria-label="Hora y tiempo">
+    <main id="contenido" class="contenido-principal">
+      <header class="resumen-dia" aria-label="Hora, tiempo y metas">
         <section class="reloj-card" aria-label="Fecha y hora">
           <p class="sobretitulo">HOY EN FAMILIA</p>
           <time id="hora-actual" class="hora-actual">--:--</time>
@@ -44,37 +57,45 @@
           <p id="estado-aire" class="estado-clima" role="status" aria-live="polite"></p>
           <p class="atribucion-clima">Datos de <a href="https://open-meteo.com/">Open-Meteo</a> y CAMS ENSEMBLE.</p>
         </section>
-      </section>
+
+        <section class="metas-cabecera" aria-label="Metas de la semana">
+          <p class="sobretitulo">METAS DE LA SEMANA</p>
+          <div id="anillos-metas" class="anillos-metas" aria-live="polite"></div>
+        </section>
+      </header>
 
       <p id="estado-aplicacion" class="estado-aplicacion" role="status" aria-live="polite">
         Preparando los datos de esta tablet…
       </p>
 
-      <div class="tablon-layout">
-        <div class="columna-principal">
-          <section class="panel panel-agenda" aria-labelledby="titulo-agenda">
-            <div class="panel-cabecera">
-              <div>
-                <p class="sobretitulo">ORGANIZACIÓN FAMILIAR</p>
-                <h2 id="titulo-agenda">Hoy</h2>
-              </div>
-              <span id="contador-agenda" class="etiqueta-panel"></span>
-            </div>
+      <section id="banner-evento" class="banner-evento" aria-live="polite" hidden>
+        <div class="banner-contenido">
+          <p class="sobretitulo">PRÓXIMO EVENTO</p>
+          <h2 id="banner-titulo"></h2>
+          <p id="banner-miembro" class="banner-miembro"></p>
+        </div>
+        <time id="banner-hora" class="banner-hora"></time>
+        <div class="banner-resumen">
+          <span id="banner-salida" class="banner-salida" hidden></span>
+          <div class="banner-cuenta">
+            <strong id="banner-cuenta"></strong>
+            <span>MIN PARA EL EVENTO</span>
+          </div>
+        </div>
+      </section>
 
-            <section id="banner-evento" class="banner-evento" aria-live="polite" hidden>
-              <div>
-                <p class="sobretitulo">PRÓXIMO EVENTO</p>
-                <h3 id="banner-titulo"></h3>
-                <p id="banner-miembro" class="banner-miembro"></p>
-              </div>
-              <div class="banner-hora">
-                <time id="banner-hora"></time>
-                <strong id="banner-cuenta"></strong>
-                <span id="banner-salida" class="banner-salida"></span>
-              </div>
-            </section>
+      <section id="agenda-panel" class="panel panel-agenda" aria-labelledby="titulo-agenda">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobretitulo">ORGANIZACIÓN FAMILIAR</p>
+            <h2 id="titulo-agenda">Hoy</h2>
+          </div>
+          <span id="contador-agenda" class="etiqueta-panel"></span>
+        </div>
 
-            <form id="form-evento" class="formulario">
+        <details class="formulario-plegable">
+          <summary>Añadir evento</summary>
+          <form id="form-evento" class="formulario">
               <h3>Añadir a la agenda</h3>
               <label class="campo campo-ancho" for="evento-titulo">
                 Evento
@@ -104,102 +125,109 @@
               </label>
               <button class="boton-principal campo-ancho" type="submit">Añadir evento</button>
               <p id="agenda-estado" class="estado-seccion" role="status" aria-live="polite"></p>
-            </form>
+          </form>
+        </details>
 
-            <div class="subseccion">
-              <h3>Agenda por miembro</h3>
-              <div id="agenda-hoy" class="miembros-grid" aria-live="polite"></div>
-            </div>
-          </section>
-
-          <section class="panel panel-proximos" aria-labelledby="titulo-proximos">
-            <div class="panel-cabecera">
-              <div>
-                <p class="sobretitulo">PLANIFICACIÓN</p>
-                <h2 id="titulo-proximos">Próximos días</h2>
-              </div>
-              <span class="etiqueta-panel">6 DÍAS</span>
-            </div>
-            <ul id="lista-proximos" class="lista-proximos" aria-live="polite"></ul>
-          </section>
+        <div class="subseccion">
+          <h3>Agenda por miembro</h3>
+          <div id="agenda-hoy" class="miembros-grid" aria-live="polite"></div>
         </div>
+      </section>
 
-        <aside class="columna-lateral" aria-label="Compra y metas">
-          <section class="panel panel-compra" aria-labelledby="titulo-compra">
-            <div class="panel-cabecera">
-              <div>
-                <p class="sobretitulo">EN ESTA TABLET</p>
-                <h2 id="titulo-compra">Lista de la compra</h2>
-              </div>
-              <span id="contador-compra" class="etiqueta-panel"></span>
-            </div>
-            <form id="form-item" class="formulario formulario-compacto">
-              <label class="campo campo-ancho" for="item-nombre">
-                Artículo
-                <input id="item-nombre" name="nombre" type="text" maxlength="80" required
-                  placeholder="Leche">
-              </label>
-              <label class="campo" for="item-cantidad">
-                Cantidad
-                <input id="item-cantidad" name="cantidad" type="text" maxlength="20" value="1">
-              </label>
-              <button class="boton-principal" type="submit">Añadir</button>
-              <p id="compra-estado" class="estado-seccion campo-ancho" role="status"
-                aria-live="polite"></p>
-            </form>
-            <ul id="lista-compra" class="lista-compra" aria-live="polite"></ul>
-          </section>
-
-          <section class="panel panel-metas" aria-labelledby="titulo-metas">
-            <div class="panel-cabecera">
-              <div>
-                <p class="sobretitulo">OBJETIVOS DE LA FAMILIA</p>
-                <h2 id="titulo-metas">Metas semanales</h2>
-              </div>
-            </div>
-            <div id="anillos-metas" class="anillos-metas" aria-live="polite"></div>
-            <form id="form-meta" class="formulario formulario-compacto">
-              <label class="campo campo-ancho" for="meta-titulo">
-                Meta
-                <input id="meta-titulo" name="titulo" type="text" maxlength="100" required
-                  placeholder="Hacer la cama">
-              </label>
-              <label class="campo campo-ancho" for="meta-miembro">
-                Para
-                <select id="meta-miembro" name="miembro" required></select>
-              </label>
-              <button class="boton-principal campo-ancho" type="submit">Añadir meta semanal</button>
-              <p id="metas-estado" class="estado-seccion campo-ancho" role="status"
-                aria-live="polite"></p>
-            </form>
-            <ul id="lista-metas" class="lista-metas" aria-live="polite"></ul>
-          </section>
-
-          <section class="panel panel-copias" aria-labelledby="titulo-copias">
-            <div class="panel-cabecera">
-              <div>
-                <p class="sobretitulo">SEGURIDAD DE DATOS</p>
-                <h2 id="titulo-copias">Copia de seguridad</h2>
-              </div>
-            </div>
-            <p class="texto-ayuda">Los datos se guardan en esta tablet. Exporta una copia al PC con regularidad.</p>
-            <button id="btn-exportar" class="boton-secundario" type="button">Exportar datos JSON</button>
-            <label class="confirmar-importacion" for="check-importar">
-              <input id="check-importar" type="checkbox">
-              Confirmo sustituir los datos actuales por la copia
-            </label>
-            <input id="archivo-importar" class="entrada-archivo" type="file"
-              accept="application/json,.json" disabled>
-            <label class="boton-secundario boton-importar" for="archivo-importar">
-              Importar copia JSON
-            </label>
-            <p id="copia-estado" class="estado-seccion" role="status" aria-live="polite"></p>
-          </section>
-        </aside>
-      </div>
+      <footer>Tablón Familiar · Datos guardados en esta tablet · Tiempo actualizado cada 30 minutos</footer>
     </main>
 
-    <footer>Tablón Familiar · Datos guardados en esta tablet · Tiempo actualizado cada 30 minutos</footer>
+    <aside class="columna-lateral" aria-label="Próximos días, compra y metas">
+      <section id="proximos-panel" class="panel panel-proximos" aria-labelledby="titulo-proximos">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobretitulo">PLANIFICACIÓN</p>
+            <h2 id="titulo-proximos">Próximos días</h2>
+          </div>
+          <span class="etiqueta-panel">6 DÍAS</span>
+        </div>
+        <ul id="lista-proximos" class="lista-proximos" aria-live="polite"></ul>
+      </section>
+
+      <section id="compra-panel" class="panel panel-compra" aria-labelledby="titulo-compra">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobretitulo">EN ESTA TABLET</p>
+            <h2 id="titulo-compra">Lista de la compra</h2>
+          </div>
+        </div>
+        <div class="compra-resumen">
+          <strong id="contador-compra" aria-label="Artículos pendientes">0</strong>
+          <span>artículos<br>pendientes</span>
+        </div>
+        <details class="formulario-plegable">
+          <summary>Añadir artículo</summary>
+          <form id="form-item" class="formulario formulario-compacto">
+            <label class="campo campo-ancho" for="item-nombre">
+              Artículo
+              <input id="item-nombre" name="nombre" type="text" maxlength="80" required
+                placeholder="Leche">
+            </label>
+            <label class="campo" for="item-cantidad">
+              Cantidad
+              <input id="item-cantidad" name="cantidad" type="text" maxlength="20" value="1">
+            </label>
+            <button class="boton-principal" type="submit">Añadir</button>
+            <p id="compra-estado" class="estado-seccion campo-ancho" role="status"
+              aria-live="polite"></p>
+          </form>
+        </details>
+        <ul id="lista-compra" class="lista-compra" aria-live="polite"></ul>
+      </section>
+
+      <section id="metas-panel" class="panel panel-metas" aria-labelledby="titulo-metas">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobretitulo">OBJETIVOS DE LA FAMILIA</p>
+            <h2 id="titulo-metas">Metas semanales</h2>
+          </div>
+        </div>
+        <details class="formulario-plegable">
+          <summary>Añadir meta</summary>
+          <form id="form-meta" class="formulario formulario-compacto">
+            <label class="campo campo-ancho" for="meta-titulo">
+              Meta
+              <input id="meta-titulo" name="titulo" type="text" maxlength="100" required
+                placeholder="Hacer la cama">
+            </label>
+            <label class="campo campo-ancho" for="meta-miembro">
+              Para
+              <select id="meta-miembro" name="miembro" required></select>
+            </label>
+            <button class="boton-principal campo-ancho" type="submit">Añadir meta semanal</button>
+            <p id="metas-estado" class="estado-seccion campo-ancho" role="status"
+              aria-live="polite"></p>
+          </form>
+        </details>
+        <ul id="lista-metas" class="lista-metas" aria-live="polite"></ul>
+      </section>
+
+      <section class="panel panel-copias" aria-labelledby="titulo-copias">
+        <div class="panel-cabecera">
+          <div>
+            <p class="sobretitulo">SEGURIDAD DE DATOS</p>
+            <h2 id="titulo-copias">Copia de seguridad</h2>
+          </div>
+        </div>
+        <p class="texto-ayuda">Los datos se guardan en esta tablet. Exporta una copia al PC con regularidad.</p>
+        <button id="btn-exportar" class="boton-secundario" type="button">Exportar datos JSON</button>
+        <label class="confirmar-importacion" for="check-importar">
+          <input id="check-importar" type="checkbox">
+          Confirmo sustituir los datos actuales por la copia
+        </label>
+        <input id="archivo-importar" class="entrada-archivo" type="file"
+          accept="application/json,.json" disabled>
+        <label class="boton-secundario boton-importar" for="archivo-importar">
+          Importar copia JSON
+        </label>
+        <p id="copia-estado" class="estado-seccion" role="status" aria-live="polite"></p>
+      </section>
+    </aside>
   </div>
   <script type="module" src="./js/clima.js"></script>
   <script type="module">

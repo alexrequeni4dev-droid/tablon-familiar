@@ -51,3 +51,10 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - Re-test H0 (2026-12-17): WallPanel devuelve `NotAllowed: Permission denied` en micrófono y Vosk, aunque Firefox captura audio; Vosk en Firefox tiene búferes pero no texto. TTS confirmado en ambos. La API radio-browser responde HTTP 503 `no available server` sin CORS desde el PC; Open-Meteo no se reportó fallando. H0-3, H0-5 y H0-6 permanecen sin aprobar.
 - Seguimiento H0: el usuario confirma que Firefox ya reconoce voz con Vosk; no comunicó latencia, por lo que H0-5 queda parcial. WallPanel mantiene `NotAllowed: Permission denied`.
 - [2026-12-17] WallPanel: documentada la fuente oficial de instalación (GitHub Releases v0.12.0), APKPure como espejo de respaldo de la misma versión y FreeKiosk como plan B; añadida la tarea T3.5 después de cerrar T3 y antes de T6/T4. Actualizadas las fuentes del proyecto y el catálogo de prompts.
+
+### fix
+- T3.5: reorganizada la interfaz según `render/tablon-dashboard.html`: navegación lateral con badge de compra, cabecera única con anillos, banner verde, tarjetas de miembro con eventos reales y próximos, y lista de compra con resumen y chips. Los formularios se mantienen en detalles desplegables; no se cambia el modelo de datos ni se añaden funciones de producto.
+- T3.5: `node tools/validar.js` y `git diff --check` pasan. Pruebas de navegador a 1280×800 y 1920×1200 sin errores ni desbordamiento horizontal; se verificaron los flujos de evento, compra, metas, exportación e importación. Pendiente la revisión humana en tablet de la fidelidad y legibilidad a 2–3 m.
+
+### docs
+- T3: el usuario confirma que la tarea está verificada y funciona en la tablet; T3 pasa a HECHA. T3.5 pasa a EN VERIFICACIÓN HUMANA en `CONTEXT.md`.
