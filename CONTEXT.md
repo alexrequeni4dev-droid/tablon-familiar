@@ -33,6 +33,10 @@ T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización 
 
 Causa del fallo de Vosk verificada en `vosk-browser@0.0.5/dist/vosk.js`: el constructor necesita la tasa de muestreo; omitirla da `undefined`, embind lanza `TypeError` y el worker no crea el reconocedor. Los chunks siguientes se descartan y el error retornado no se muestra en la página. `test-h0.html` pasa ahora `voskContext.sampleRate` (igual a la tasa de los `AudioBuffer` procesados) y avisa si hay búferes con voz sin parciales. La corrección aún requiere re-test humano en la tablet; H0-5 no está aprobado.
 
+## Estado de Pages
+
+El run 16 (commit `3c2c38c`) pasó validación y subió el artefacto `github-pages` (ID `17163830750`), pero `deploy-pages@v5.0.1` devolvió cero artefactos al consultar sus metadatos. La API de Actions confirma que el artefacto existe. El aviso `DEP0040` de `punycode` es una advertencia, no la causa del fallo. La evidencia apunta a un problema transitorio de consulta en Pages/Actions, no a un error del workflow; requiere reintentar el despliegue.
+
 ## Registro de sesiones
 
 | Fecha | Tarea | Resultado | Commit |
@@ -42,4 +46,5 @@ Causa del fallo de Vosk verificada en `vosk-browser@0.0.5/dist/vosk.js`: el cons
 | 2026-12-16 | fix pre-push | Detector ajustado; falsos positivos eliminados | `a341729` |
 | 2026-12-17 | T2 | Reloj y clima publicados; usuario confirma lectura y datos. Ubicación real diferida a T6 privado | `33566b1` |
 | 2026-12-17 | T3 | Pruebas locales aprobadas; compra, meta y evento domingo comprobados en tablet; copia y reinicio pendientes | — |
-| 2026-12-17 | fix T0 | Causa Vosk confirmada en el dist 0.0.5; corrección con sampleRate real e instrumentación local; re-test en tablet pendiente | — |
+| 2026-12-17 | fix T0 | Causa Vosk confirmada en el dist 0.0.5; corrección con sampleRate real e instrumentación local; re-test en tablet pendiente | `3c2c38c` |
+| 2026-12-17 | T1 Pages | Run 16 falló al consultar metadatos de deploy pese a que el artefacto se subió; reintento pendiente | — |

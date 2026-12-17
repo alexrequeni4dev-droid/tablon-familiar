@@ -40,3 +40,6 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### fix
 - T0: verificada la causa del fallo Vosk en `vosk-browser@0.0.5/dist/vosk.js`: faltaba el argumento `sampleRate` obligatorio, lo que provocaba un `TypeError` en embind y dejaba el worker sin reconocedor. `test-h0.html` pasa la tasa real del `AudioContext` y añade instrumentación de búferes/ausencia de parciales. H0-5 sigue pendiente de re-test en tablet; no se considera aprobado.
+
+### docs
+- T1 Pages: el run 16 validó y subió `github-pages`, pero `deploy-pages@v5.0.1` no encontró metadatos del artefacto; la API de Actions confirma que sí existe. `DEP0040` es solo una advertencia. No se modifica el workflow: la evidencia apunta a un fallo transitorio de Pages/Actions y hace falta reintentar el despliegue.
