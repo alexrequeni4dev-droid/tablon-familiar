@@ -43,3 +43,9 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### docs
 - T1 Pages: el run 16 validó y subió `github-pages`, pero `deploy-pages@v5.0.1` no encontró sus metadatos; la API confirmó que el artefacto sí existía y `DEP0040` era solo una advertencia. Sin modificar el workflow, el run 17 terminó correctamente y Pages devolvió HTTP 200 con el fix de Vosk publicado.
+
+### fix
+- T0: el re-test confirma que pasar `sampleRate` no basta para aprobar Vosk. Se añade a `test-h0.html` visibilidad de errores asincrónicos del worker, incluidos los mensajes de creación sin nombre de evento, y se evita que el aviso genérico los tape.
+
+### docs
+- Re-test H0 (2026-12-17): WallPanel devuelve `NotAllowed: Permission denied` en micrófono y Vosk, aunque Firefox captura audio; Vosk en Firefox tiene búferes pero no texto. TTS confirmado en ambos. La API radio-browser responde HTTP 503 `no available server` sin CORS desde el PC; Open-Meteo no se reportó fallando. H0-3, H0-5 y H0-6 permanecen sin aprobar.

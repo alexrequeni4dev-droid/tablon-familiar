@@ -205,6 +205,13 @@
       return name + message;
     }
 
+    function reportVoskWorkerError(event) {
+      const detail = event.detail;
+      if (!detail || !detail.error) return;
+      workerErrorSeen = true;
+      setStatus($("vosk-status"), `Error del worker Vosk: ${String(detail.error)}`, "error");
+    }
+
     let micStream = null;
     let micContext = null;
     let micSource = null;
@@ -295,6 +302,7 @@
     let partialSeen = false;
     let buffersWithVoice = 0;
     let avisoSinParciales = false;
+    let workerErrorSeen = false;
 
     function loadVoskLibrary() {
       if (window.Vosk) return Promise.resolve();
@@ -321,6 +329,9 @@
       try {
         await loadVoskLibrary();
         voskModel = await window.Vosk.createModel(modelUrl);
+        voskModel.addEventListener("error", reportVoskWorkerError);
+        // vosk-browser@0.0.5 dispatches recognizer-creation errors without an event name.
+        voskModel.addEventListener("undefined", reportVoskWorkerError);
         $("vosk-start").disabled = false;
         setStatus($("vosk-status"), "Modelo cargado. Pulsa «Empezar reconocimiento» y di una frase corta.", "success");
       } catch (error) {
@@ -347,6 +358,7 @@
       partialSeen = false;
       buffersWithVoice = 0;
       avisoSinParciales = false;
+      workerErrorSeen = false;
       $("vosk-meter").style.width = "0";
       $("vosk-meter-container").setAttribute("aria-valuenow", "0");
       $("vosk-audio-status").textContent = "Entrada de audio: parada.";
@@ -373,6 +385,7 @@
         });
         voskContext = new AudioContext();
         await voskContext.resume();
+        workerErrorSeen = false;
         // FIX VOSK: sampleRate es OBLIGATORIO. Con undefined, el puente WASM
         // (embind) lanza TypeError dentro del worker, el reconocedor nunca se
         // registra y cada búfer se descarta en silencio («Recognizer not ready,
@@ -410,9 +423,9 @@
             $("vosk-meter-container").setAttribute("aria-valuenow", String(level));
             $("vosk-audio-status").textContent = `Entrada de audio: ${voskContext.sampleRate} Hz · búferes: ${audioBufferCount} · nivel: ${level}/100`;
             if (level > 12) buffersWithVoice++;
-            if (!avisoSinParciales && audioBufferCount >= 120 && buffersWithVoice >= 20 && !partialSeen && !firstResultShown) {
+            if (!workerErrorSeen && !avisoSinParciales && audioBufferCount >= 120 && buffersWithVoice >= 20 && !partialSeen && !firstResultShown) {
               avisoSinParciales = true;
-              setStatus($("vosk-status"), "Aviso: ~10 s de audio con voz y ningún parcial. El reconocedor no se creó bien: revisa la consola (F12 en PC) y docs/nota-fix-vosk.md.", "error");
+              setStatus($("vosk-status"), "Aviso: ~10 s de audio con voz y ningún parcial ni resultado. Revisa los errores del worker Vosk o la consola.", "error");
             }
             recognizer.acceptWaveform(event.inputBuffer);
             for (let channel = 0; channel < event.outputBuffer.numberOfChannels; channel++) {
