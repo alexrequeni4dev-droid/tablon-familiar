@@ -192,9 +192,11 @@ Cada una es un `.prompt.md` corto en `.github/prompts/`; el texto completo está
 | `/t1-repo` | H1 (½) | Esqueleto exacto de §2 de 03 + CI `deploy.yml` (validar y desplegar Pages) | Actions verde y Pages sirve el marco |
 | `/t2-clima` | H1 | Reloj gigante + clima Open-Meteo + calidad del aire, refresco 30 min con caché | Legible a 2–3 m; sobrevive a recarga |
 | `/t3-datos` | H2 | IndexedDB + pantallas Hoy/Compra/Metas/Próximos + export/import JSON | Alta "Reunión jueves 16:00" en <30 s; sin pérdida de datos |
+| `/fix-ui-render` | T3.5 · H2+ | Refresco visual de fidelidad al render base; alcance en `docs/nota-render-fidelidad.md` | Mantiene los IDs y flujos existentes; acepta según la nota |
 | `/t4-voz` | H3 | Vosk-WASM en Worker + intenciones regex + overlay + TTS WallPanel con burbuja de respaldo | "Añade pan integral a la compra" funciona en modo avión |
 | `/t5-chatbot` | H4 | Cadena OpenRouter→NVIDIA→Groq + Ajustes para pegar claves + acciones con confirmación | Cadena con conmutación; tablero vivo aunque los 3 caigan → v1 "Núcleo Echo" |
 | `/t6-configuracion` | H2+ | Asistente de 1er arranque según `docs/06` (casa, personas, ciudad obligatorios; tareas/puntos/premios/agenda/compra/voz/pantalla opcionales) + Ajustes editables | Primer arranque lanza el asistente; saltar los opcionales deja el tablón funcional con defectos |
+| `/docs-wallpanel-fuentes` | docs | Fuente oficial de WallPanel, espejo de respaldo, plan B y orden de T3.5 | Fuentes contrastadas y estado documentado |
 
 ### 6.4 · Plantilla para tareas futuras (`.github/prompts/plantilla-tarea.prompt.md`)
 

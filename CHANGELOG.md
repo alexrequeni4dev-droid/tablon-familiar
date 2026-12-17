@@ -50,3 +50,4 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 ### docs
 - Re-test H0 (2026-12-17): WallPanel devuelve `NotAllowed: Permission denied` en micrófono y Vosk, aunque Firefox captura audio; Vosk en Firefox tiene búferes pero no texto. TTS confirmado en ambos. La API radio-browser responde HTTP 503 `no available server` sin CORS desde el PC; Open-Meteo no se reportó fallando. H0-3, H0-5 y H0-6 permanecen sin aprobar.
 - Seguimiento H0: el usuario confirma que Firefox ya reconoce voz con Vosk; no comunicó latencia, por lo que H0-5 queda parcial. WallPanel mantiene `NotAllowed: Permission denied`.
+- [2026-12-17] WallPanel: documentada la fuente oficial de instalación (GitHub Releases v0.12.0), APKPure como espejo de respaldo de la misma versión y FreeKiosk como plan B; añadida la tarea T3.5 después de cerrar T3 y antes de T6/T4. Actualizadas las fuentes del proyecto y el catálogo de prompts.

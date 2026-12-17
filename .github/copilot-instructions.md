@@ -9,7 +9,7 @@ Se aplican a TODAS mis respuestas. No las resumas ni las ignores.
 
 ## 2. Contexto obligatorio
 - Al empezar: leer `CONTEXT.md` (estado vivo del proyecto). Si no existe, créalo a partir de `docs/03-plan-implementacion.md`.
-- Fuentes del proyecto en `docs/`: `00-resumen-ejecutivo.md`, `01-analisis-alternativas.md`, `02-arquitectura.md`, `03-plan-implementacion.md`, `04-recursos-gratuitos.md`, `06-cuestionario-configuracion.md` (preguntas del asistente de 1er arranque; PROHIBIDO cambiarlas sin orden expresa). Maqueta visual de referencia: `render/tablon-dashboard.html`.
+- Fuentes del proyecto en `docs/`: `00-resumen-ejecutivo.md`, `01-analisis-alternativas.md`, `02-arquitectura.md`, `03-plan-implementacion.md`, `04-recursos-gratuitos.md`, `05-prompts-vscode-copilot.md`, `06-cuestionario-configuracion.md` (preguntas del asistente de 1er arranque; PROHIBIDO cambiarlas sin orden expresa). Maqueta visual de referencia: `render/tablon-dashboard.html`.
 - Al terminar cada tarea: actualizar `CONTEXT.md` y `CHANGELOG.md`. Sin excepciones.
 
 ## 3. Reglas técnicas duras

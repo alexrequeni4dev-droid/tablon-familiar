@@ -35,7 +35,7 @@ Todas las cifras fueron contrastadas el **16/12/2026**. Convención: **[V]** = l
 
 | Proyecto | Licencia | Papel en el plan | URL |
 |---|---|---|---|
-| **WallPanel** | Apache-2.0 | Kiosco de la tablet: launcher, TTS por REST (`{"speak"}`), salvapantallas con despertar por movimiento, cámara y sensores | github.com/TheTimeWalker/wallpanel-android · wallpanel.xyz |
+| **WallPanel** | Apache-2.0 | Kiosco de la tablet: launcher, TTS por REST (`{"speak"}`), salvapantallas con despertar por movimiento, cámara y sensores. **Repo archivado el 5-5-2025**; el mantenedor dejó el proyecto y ofreció transferirlo. Última release **v0.12.0 del 8-10-2023**. El APK universal oficial `WallPanelApp-prod-universal-v0.12.0.apk` pesa 9.630.985 bytes (≈9,18 MiB). Ficha de Google Play no disponible (404 comprobado el 17-12-2026). **Instalación oficial actual: APK de GitHub Releases** (sideload). Android 4.4+ | [GitHub Releases](https://github.com/TheTimeWalker/wallpanel-android/releases) · [wallpanel.xyz](https://wallpanel.xyz) |
 | **vosk-browser** | Apache-2.0 | STT offline en WebView (WASM en Worker); CDN disponible | github.com/ccoreilly/vosk-browser |
 | **Vosk modelo es-0.42 (small)** | Apache-2.0 | Modelo español de 39 MB | alphacephei.com/vosk/models |
 | **rustpotter-web** | Apache-2.0 | Palabra clave WASM entrenable (v2: "Oye Tablón") | github.com/GiviMAD/rustpotter-wasm |
@@ -47,6 +47,8 @@ Todas las cifras fueron contrastadas el **16/12/2026**. Convención: **[V]** = l
 | **whisper-web** | (base Apache-2.0) | Whisper en navegador — descartado por hardware | github.com/xenova/whisper-web |
 | **family-os** / **graber-hub** | — / MIT | "Echo familiar" self-hosted — futuro con servidor | github.com/onurceri/family-os · github.com/JasonGraber/graber-hub |
 | **FreeKiosk** | MIT (según sitio) | Kiosco alternativo más joven | github.com/RushB-fr/freekiosk |
+
+> **Instalación y plan B del kiosco [verificado 17-12-2026]:** fuente oficial: el APK universal de [GitHub Releases](https://github.com/TheTimeWalker/wallpanel-android/releases/tag/v0.12.0) (v0.12.0). Espejo de terceros de respaldo: [APKPure](https://apkpure.net/es/wallpanel/xyz.wallpanel.app), cuyo listado muestra la misma v0.12.0 y 9,1 MB; se verificó la ficha, no el binario ni su firma. APKPure puede volver a firmar APKs; antes de instalar desde el espejo, comprobar que el paquete sea `xyz.wallpanel.app` y no instalar sobre la aplicación actual si la firma difiere. La instalación ya existente y funcional no se toca. Guardar una copia local del APK fuera del repo público. Si WallPanel deja de servir: **FreeKiosk** (Android 8+, según su README) o Chrome fijado como plan B de voz. En EMUI, en Batería → Inicio de aplicaciones, desactivar «gestionar automáticamente» para WallPanel, permitir inicio automático y ejecución en segundo plano y excluirlo de la optimización de batería [V: soporte Huawei; nombres exactos y ruta en EMUI 8 no verificados en la tablet].
 
 **Kioscos descartados con motivo:** Fully Kiosk Browser —freemium; el modo kiosco, REST/JS API y salvapantallas son de la licencia **PLUS (8,90 € + IVA pago único)** [V: fully-kiosk.com]; útil solo si algún día se quiere pagar por comfort.
 
