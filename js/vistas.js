@@ -4,6 +4,7 @@ import { iniciarCompra } from "./compra.js";
 import { iniciarMetas } from "./metas.js";
 import { iniciarConfiguracion } from "./configuracion.js";
 import { iniciarClima } from "./clima.js";
+import { iniciarTemporizador } from "./temporizador.js";
 import { notificarCambio } from "./modales.js";
 
 function navegar(vista) {
@@ -49,7 +50,8 @@ async function iniciarTablon() {
       iniciarCompra(),
       iniciarMetas(),
       iniciarConfiguracion(),
-      iniciarClima()
+      iniciarClima(),
+      iniciarTemporizador()
     ]);
     iniciarNavegacion();
     estado.textContent = "Datos guardados de forma local en esta tablet.";

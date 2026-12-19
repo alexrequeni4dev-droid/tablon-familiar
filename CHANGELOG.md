@@ -65,3 +65,7 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 
 ### docs
 - T8 reemplaza T3.5 como rediseño elegido; se documentan el esquema de metas y los criterios pendientes de T8/T9. No se migran datos del prototipo `localStorage`.
+
+### feat
+- T9: temporizador de cocina persistido en IndexedDB, con presets, ajuste de minutos, pausa/reanudación, cancelación, cuenta atrás en la tarjeta de compra y aviso acústico/visual al terminar.
+- T9: pruebas en navegador de inicio, controles y persistencia tras recarga; no se registraron errores de consola ni desbordamiento en los tamaños comprobados. Pendiente validar sonido y uso táctil en la tablet.

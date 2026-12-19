@@ -84,7 +84,7 @@ Crear `docs/plan-de-pruebas-H0.md` con 6 pruebas y anotar el resultado:
 
 ### H2+ — Temporizador persistente de cocina (T9)
 
-- Temporizador con presets, ajuste de minutos, pausa/reanudación, aviso visual y acústico; persistencia en IndexedDB y presentación grande en la tarjeta de compra.
+- Temporizador con presets, ajuste de minutos, pausa/reanudación, aviso visual y acústico; persistencia en IndexedDB y presentación grande en la tarjeta de compra. Estado terminado y tiempo restante se restauran tras recarga.
 - **Aceptación:** funcionamiento y persistencia tras recarga verificados en navegador; confirmar uso, sonido y legibilidad en la tablet antes de cerrar T9.
 
 ### H3 — Voz: oír y mandar (8–10 h)

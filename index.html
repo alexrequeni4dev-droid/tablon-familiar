@@ -33,7 +33,8 @@
     <main id="main">
       <section class="vista activa" id="v-hoy" aria-label="Hoy">
         <div class="hoy-sup">
-          <div class="sup-hora" id="sup-hora">
+          <div class="sup-hora" id="sup-hora" role="button" tabindex="0" title="Abrir temporizador de cocina">
+            <span class="tm-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h5"/><path d="M12 2.5V5"/><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3-3"/></svg></span>
             <div class="reloj" id="hoy-reloj">--:--</div>
             <h1 class="fecha" id="hoy-fecha">Cargando fecha…</h1>
           </div>
@@ -56,6 +57,20 @@
             <div class="card" data-nav="compra" id="card-compra-hoy" title="Ir a la compra">
               <div class="card-cab"><h2>Compra</h2><span class="card-sub" id="hoy-compra-sub"></span></div>
               <div class="card-cuerpo" id="hoy-compra"></div>
+              <div class="tm-grande" id="tm-grande" role="button" tabindex="0" aria-label="Gestionar temporizador de cocina">
+                <div class="tg-fit">
+                  <div class="tg-int">
+                    <svg class="tg-ring" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="tg-bg" cx="60" cy="60" r="52"/>
+                      <circle class="tg-fg" id="tg-fg" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="tg-datos">
+                      <div class="tg-num" id="tg-num">--:--</div>
+                      <div class="tg-sub" id="tg-sub">temporizador de cocina</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="card metas-card" data-nav="metas" role="button" tabindex="0" title="Ir a las metas">
               <div class="card-cab"><h2>Metas de la semana</h2></div>

@@ -149,11 +149,12 @@ async function preguntarLLM(mensajes) {
 | `eventos` | id auto | `{titulo, fecha, hora, miembro, tipo, aviso}` | Agenda, recordatorios, "próximos días"; tipo = `cumple` (anual, desde personas) / `semanal` (fecha = L M X J V S D) / `puntual` |
 | `items` | id | `{nombre, comprado, cantidad, categoria}` | Lista de la compra |
 | `metas` | id | `{miembro, titulo, semana, hecha, puntos, objetivo?, progreso?, unidad?}` | Metas semanales; conserva los registros antiguos y admite objetivos numéricos |
-| `ajustes` | clave | `{casa, personas[], clima{ciudad,lat,lon,dias}, tareas[], premios[], puntos, voz, pantalla, clavesAPI, v1configurado}` | Configuración viva; la llena el asistente de 1er arranque (`docs/06-cuestionario-configuracion.md`) |
+| `ajustes` | clave | `{casa, personas[], clima{ciudad,lat,lon,dias}, timer, tareas[], premios[], puntos, voz, pantalla, clavesAPI, v1configurado}` | Configuración viva y estado persistido del temporizador |
 | `canciones` | id | `{titulo, blob}` | MP3 locales (File API) |
 | `memoria` | ts | `{rol, texto}` | Historial corto del chatbot |
 
 - Las metas antiguas conservan `semana`, `hecha` y `puntos`; la interfaz las muestra como objetivo 1 con progreso derivado de `hecha`. Las nuevas guardan `objetivo`, `progreso` y `unidad`; los puntos se recalculan en la misma transacción de IndexedDB.
+- El ajuste `timer` guarda duración, fin o tiempo restante, pausa y estado terminado para restaurar el temporizador tras una recarga.
 - La interfaz operativa v2.5 usa exclusivamente los almacenes reales de IndexedDB. No importa ni usa el `localStorage` del prototipo visual.
 - **Exportación/importación JSON** desde Ajustes (descarga de archivo / carga con `<input type=file>`): la "copia de seguridad" casera; se recomienda exportar mensualmente al PC.
 - Escalada futura (no v1): replicar en **Supabase free** (500 MB BD, 50.000 MAU) para sincronizar con los móviles de la familia [V: supabase.com/pricing].

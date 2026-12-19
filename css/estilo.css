@@ -62,7 +62,11 @@ input,select{font:inherit;color:inherit}
 
 /* ---- BANDA SUPERIOR: hora gigante + fecha en dos líneas + tira de clima de 5 días + anillos ---- */
 .hoy-sup{display:grid;grid-template-columns:19.5rem minmax(0,1fr) auto;gap:1.6rem;align-items:center;background:var(--card);border:1px solid #eef2f7;box-shadow:var(--sombra);border-radius:.95rem;padding:.8rem 1.4rem}
-.sup-hora{display:flex;flex-direction:column;gap:.5rem;min-width:0;position:relative;border-radius:.8rem}
+.sup-hora{display:flex;flex-direction:column;gap:.5rem;min-width:0;position:relative;cursor:pointer;border-radius:.8rem}
+.sup-hora:hover{background:#f2f6fb}
+.tm-hint{position:absolute;top:.15rem;right:.15rem;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:.5rem;color:#b3bfcc}
+.tm-hint svg{width:1.05rem;height:1.05rem;display:block}
+.sup-hora:hover .tm-hint{color:var(--warn);background:#fdf6ea}
 .sup-hora .reloj{font-size:6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:.95;letter-spacing:-.03em}
 .sup-hora .fecha{display:flex;flex-direction:column;gap:.12rem}
 .fecha .f-l1,.fecha .f-l2{display:flex;align-items:baseline;gap:.42rem;white-space:nowrap}
@@ -104,6 +108,24 @@ input,select{font:inherit;color:inherit}
 .franja.aviso-activo .etq-chip{background:var(--peligro);color:#fff}
 #curio-texto{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#31465c;font-weight:600;flex:1;min-width:0}
 
+/* ---- TEMPORIZADOR DE COCINA: pantalla grande sobre la ficha de la compra ---- */
+.card.prestada{position:relative}
+.card.prestada>*:not(.tm-grande){visibility:hidden}
+.tm-grande{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:0 1.1rem;background:var(--card);opacity:0;visibility:hidden;transition:opacity .15s ease,visibility .15s;cursor:pointer;overflow:hidden}
+.card.prestada .tm-grande{opacity:1;visibility:visible}
+.tg-fit{flex:none;transform-origin:center center}
+.tg-int{display:flex;align-items:center;justify-content:center;gap:1rem;min-width:0}
+.tg-ring{width:7.5rem;height:7.5rem;flex:none}
+.tg-bg{fill:none;stroke:#e8edf4;stroke-width:10}
+.tg-fg{fill:none;stroke:var(--ok);stroke-width:10;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1s linear,stroke .3s}
+.tg-datos{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.tg-num{font-size:6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.tg-sub{color:var(--muted);font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tm-grande.pausado .tg-num{color:var(--muted)}
+.tm-grande.fin{background:var(--peligro-suave)}
+.tm-grande.fin .tg-num,.tm-grande.fin .tg-sub{color:var(--peligro)}
+.tm-grande.fin .tg-int{animation:pulso-timer 1.1s ease-in-out infinite}
+@keyframes pulso-timer{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .oculto{display:none!important}
 
 /* ---- HOY: cuerpo ---- */
@@ -210,6 +232,16 @@ input,select{font:inherit;color:inherit}
 #modal .m-pie{display:flex;gap:.6rem;padding:.85rem 1.25rem;border-top:1px solid var(--line);background:#f8fafc;flex-wrap:wrap;justify-content:flex-end}
 #toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(160%);visibility:hidden;background:#14263f;color:#fff;padding:.65rem 1.2rem;border-radius:.7rem;font-weight:600;transition:transform .25s,visibility .25s;z-index:60;max-width:80vw}
 #toast.visible{transform:translateX(-50%) translateY(0);visibility:visible}
+
+/* ---- MODAL DEL TEMPORIZADOR ---- */
+.tm-pantalla{text-align:center;padding:1rem 0 .3rem}
+#tm-display{font-size:4.4rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.tm-pantalla.tm-fin{color:var(--peligro);font-size:4.4rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1}
+.tm-estado{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;margin-top:.2rem}
+.tm-fila{display:flex;justify-content:center;gap:.6rem;margin:.9rem 0 .65rem}
+.tm-presets{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-top:.2rem}
+.tm-preset{border:1px solid var(--line);background:#fff;border-radius:99px;padding:.32rem .8rem;font-weight:700;font-size:.88rem;color:#31465c}
+.tm-preset:hover{border-color:var(--warn);color:var(--warn);background:#fdf6ea}
 
 /* ---- AJUSTES DE EMERGENCIA SOLO PARA VENTANAS PEQUEÑAS (no afecta a 1920x1200) ---- */
 @media (max-width:1023px){.hoy-cuerpo{grid-template-columns:repeat(2,minmax(0,1fr))}}
