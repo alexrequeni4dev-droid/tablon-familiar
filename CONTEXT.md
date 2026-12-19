@@ -2,7 +2,7 @@
 
 > El agente lee este archivo al empezar cada tarea y lo actualiza al terminar. Si está desactualizado, el proyecto va a la deriva: mantenlo al día. Borrar filas de "Registro de sesiones" con más de un mes: el historial fino vive en CHANGELOG.md y en git.
 
-**Actualizado:** 2026-12-17
+**Actualizado:** 2026-12-19
 **Fase:** T0/T1 en verificación humana; T2/T3 HECHAS; T3.5 DESCARTADA; T8/T9 en verificación humana.
 **Repo objetivo:** `tablon-familiar` (GitHub, público, Pages): https://github.com/alexrequeni4dev-droid/tablon-familiar — URL publicada: https://alexrequeni4dev-droid.github.io/tablon-familiar/
 
@@ -30,7 +30,7 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T8 está implementada: el diseño IA v2.5 sustituye el rediseño T3.5 y conecta agenda, compra, metas, familia, backup y clima con IndexedDB y las funciones reales. T9 añade temporizador persistente de cocina con presets, pausa/reanudación, aviso visual/acústico y presentación grande. Validación y pruebas de navegador pasan; falta confirmar legibilidad y uso táctil, así como el sonido, en la tablet. Después de esa revisión se retomará T6 y luego T4. La localidad real no se guarda en el repo público y se configurará de forma privada en T6. T0/T1 siguen en verificación humana; en H0, WallPanel devuelve `NotAllowed` para micrófono/Vosk; Firefox reconoce voz con Vosk, pero no se anotó la latencia. El TTS se oye en ambos. radio-browser informó `NetworkError` y la comprobación independiente encontró HTTP 503.
+T8 está implementada: el diseño IA v2.5 sustituye el rediseño T3.5 y conecta agenda, compra, metas, familia, backup y clima con IndexedDB y las funciones reales. T9 añade temporizador persistente de cocina con presets, pausa/reanudación, aviso visual/acústico y presentación grande. Validación y pruebas de navegador pasan; falta confirmar legibilidad y uso táctil, así como el sonido, en la tablet. Pages publicó ambos cambios en el run 23, concluido correctamente; la URL devuelve HTTP 200. Después de esa revisión humana se retomará T6 y luego T4. La localidad real no se guarda en el repo público y se configurará de forma privada en T6. T0/T1 siguen en verificación humana; en H0, WallPanel devuelve `NotAllowed` para micrófono/Vosk; Firefox reconoce voz con Vosk, pero no se anotó la latencia. El TTS se oye en ambos. radio-browser informó `NetworkError` y la comprobación independiente encontró HTTP 503.
 
 T3 implementa IndexedDB, agenda por miembro, eventos próximos, compra, metas y copias JSON. El usuario confirma que T3 está verificado y funciona en tablet, incluidas las comprobaciones que quedaban pendientes. Se mantiene «0 EVENTOS» en «Hoy» cuando no hay eventos en la fecha actual. T3.5 había reorganizado la interfaz con navegación lateral, anillos, banner, tarjetas de familia y chips de compra; el usuario eligió después aplicar el diseño IA v2.5, por lo que T3.5 queda DESCARTADA como tarea independiente y su verificación queda sustituida por T8.
 
@@ -63,5 +63,5 @@ El run 16 (commit `3c2c38c`) pasó validación y subió `github-pages`, pero `de
 | 2026-12-17 | fix T0 | Fix de sampleRate publicado; Firefox reconoce voz sin latencia registrada; WallPanel sigue con NotAllowed; errores del worker visibles en la página | `3c2c38c`, `94b1579` |
 | 2026-12-17 | T1 Pages | Run 16 falló al consultar metadatos; runs 17, 18 y 19 desplegaron correctamente | `94b1579` |
 | 2026-12-17 | docs WP | Fuente oficial y plan B de WallPanel documentados; T3.5 añadida al tasklist | — |
-| 2026-12-17 | T8 | Integración operativa IA v2.5; IndexedDB y pruebas de navegador correctas; falta validación humana en tablet | — |
-| 2026-12-17 | T9 | Temporizador persistente y pruebas de navegador correctas; falta probar sonido/uso en tablet | — |
+| 2026-12-19 | T8 | Integración operativa IA v2.5; IndexedDB y pruebas de navegador correctas; falta validación humana en tablet | `0e20e9c` |
+| 2026-12-19 | T9 | Temporizador persistente y pruebas de navegador correctas; falta probar sonido/uso en tablet | `e1abd64` |

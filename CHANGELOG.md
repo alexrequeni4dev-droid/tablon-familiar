@@ -60,12 +60,13 @@ Una entrada por tarea, enlazada al commit conventional correspondiente (`feat`, 
 - T3: el usuario confirma que la tarea está verificada y funciona en la tablet; T3 pasa a HECHA. T3.5 pasa a EN VERIFICACIÓN HUMANA en `CONTEXT.md`.
 
 ### feat
-- T8: integración del diseño IA v2.5 con las pantallas y flujos reales de agenda, compra, metas, configuración familiar, backup JSON y clima. Se conserva IndexedDB; las metas antiguas siguen siendo compatibles y el progreso de las nuevas actualiza puntos dentro de la transacción.
-- T8: pruebas de navegador en escritorio sin errores de consola ni desbordamiento a 1280×800/1920×1200. Verificados eventos puntuales/recurrentes, compra, metas/puntos, miembros, backup/importación, clima y persistencia tras recarga. Falta validación táctil y de legibilidad en tablet.
+- T8 (2026-12-19): integración del diseño IA v2.5 con las pantallas y flujos reales de agenda, compra, metas, configuración familiar, backup JSON y clima. Se conserva IndexedDB; las metas antiguas siguen siendo compatibles y el progreso de las nuevas actualiza puntos dentro de la transacción.
+- T8 (2026-12-19): pruebas de navegador en escritorio sin errores de consola ni desbordamiento a 1280×800/1920×1200. Verificados eventos puntuales/recurrentes, compra, metas/puntos, miembros, backup/importación, clima y persistencia tras recarga. Falta validación táctil y de legibilidad en tablet.
 
 ### docs
 - T8 reemplaza T3.5 como rediseño elegido; se documentan el esquema de metas y los criterios pendientes de T8/T9. No se migran datos del prototipo `localStorage`.
+- 2026-12-19: Pages workflow run #23 finalizó correctamente; la URL publicada responde HTTP 200 con la versión T9.
 
 ### feat
-- T9: temporizador de cocina persistido en IndexedDB, con presets, ajuste de minutos, pausa/reanudación, cancelación, cuenta atrás en la tarjeta de compra y aviso acústico/visual al terminar.
-- T9: pruebas en navegador de inicio, controles y persistencia tras recarga; no se registraron errores de consola ni desbordamiento en los tamaños comprobados. Pendiente validar sonido y uso táctil en la tablet.
+- T9 (2026-12-19): temporizador de cocina persistido en IndexedDB, con presets, ajuste de minutos, pausa/reanudación, cancelación, cuenta atrás en la tarjeta de compra y aviso acústico/visual al terminar.
+- T9 (2026-12-19): pruebas en navegador de inicio, controles y persistencia tras recarga; no se registraron errores de consola ni desbordamiento en los tamaños comprobados. Pendiente validar sonido y uso táctil en la tablet.
