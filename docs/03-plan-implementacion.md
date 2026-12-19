@@ -75,6 +75,18 @@ Crear `docs/plan-de-pruebas-H0.md` con 6 pruebas y anotar el resultado:
 - Banner "próximo evento" con cuenta atrás y aviso "sal en X min".
 - **Aceptación:** añadir "Reunión el jueves a las 16:00" desde el sofá en < 30 s; exportar/importar funciona; un corte de luz no pierde datos.
 
+### H2+ — Interfaz operativa IA v2.5 (T8)
+
+- Aplicar la maqueta elegida a las vistas de hoy, agenda, compra, metas y ajustes, manteniendo HTML/CSS/JS sin build y los almacenes IndexedDB existentes.
+- Adaptar las funciones reales: recurrencias y cumpleaños, lista con cantidades, progreso de metas compatible con registros antiguos, puntos, clima con ubicación configurable y backup JSON.
+- No importar datos del prototipo guardados en `localStorage`; los datos familiares existentes permanecen en IndexedDB.
+- **Aceptación:** operaciones principales pasan en navegador y la interfaz no desborda en escritorio; verificar legibilidad y uso táctil en la tablet antes de cerrar T8.
+
+### H2+ — Temporizador persistente de cocina (T9)
+
+- Temporizador con presets, ajuste de minutos, pausa/reanudación, aviso visual y acústico; persistencia en IndexedDB y presentación grande en la tarjeta de compra.
+- **Aceptación:** funcionamiento y persistencia tras recarga verificados en navegador; confirmar uso, sonido y legibilidad en la tablet antes de cerrar T9.
+
 ### H3 — Voz: oír y mandar (8–10 h)
 
 - Botón "Oye Tablón" + overlay de escucha (como el render 2); Vosk-WASM con modelo es 39 MB en caché; intenciones locales (compra, agenda, clima, hora, radio, temporizador).

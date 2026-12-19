@@ -124,6 +124,89 @@ export function eliminarRegistro(nombre, clave) {
   return ejecutarSolicitud(nombre, "readwrite", (store) => store.delete(clave));
 }
 
+export function eliminarRegistros(nombre, claves) {
+  comprobarAlmacen(nombre);
+  if (!Array.isArray(claves)) {
+    return Promise.reject(new Error("Las claves que se van a eliminar deben estar en una lista."));
+  }
+  return abrirBase().then((database) => new Promise((resolve, reject) => {
+    const transaction = database.transaction(nombre, "readwrite");
+    const store = transaction.objectStore(nombre);
+    for (const clave of claves) store.delete(clave);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error ||
+      new Error("No se pudieron eliminar los registros."));
+    transaction.onabort = () => reject(transaction.error ||
+      new Error("Se canceló la eliminación de los registros."));
+  }));
+}
+
+export async function eliminarPersona(id) {
+  if (typeof id !== "string" || !id) {
+    throw new Error("El identificador del miembro no es válido.");
+  }
+  const database = await abrirBase();
+  await new Promise((resolve, reject) => {
+    const transaction = database.transaction(["eventos", "metas", "ajustes"], "readwrite");
+    const eventos = transaction.objectStore("eventos");
+    const metas = transaction.objectStore("metas");
+    const ajustes = transaction.objectStore("ajustes");
+    const consultas = [
+      eventos.getAll(),
+      metas.getAll(),
+      ajustes.get("personas"),
+      ajustes.get("puntos")
+    ];
+    const resultados = new Array(consultas.length);
+    let pendientes = consultas.length;
+    let failure;
+
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(failure || transaction.error ||
+      new Error("No se pudo eliminar el miembro de la familia."));
+    transaction.onabort = () => reject(failure || transaction.error ||
+      new Error("Se canceló la eliminación del miembro."));
+
+    consultas.forEach((request, indice) => {
+      request.onsuccess = () => {
+        resultados[indice] = request.result;
+        pendientes--;
+        if (pendientes !== 0) return;
+
+        const [registrosEventos, registrosMetas, registroPersonas, registroPuntos] = resultados;
+        const personas = registroPersonas?.valor;
+        if (!Array.isArray(personas) || !personas.some((persona) => String(persona.id) === id)) {
+          failure = new Error("El miembro ya no existe en la familia.");
+          transaction.abort();
+          return;
+        }
+
+        for (const evento of registrosEventos) {
+          if (String(evento.miembro) === id) eventos.put({ ...evento, miembro: "casa" });
+        }
+        const saldoRegistro = registroPuntos || {
+          clave: "puntos",
+          valor: { reinicio: "domingo", saldo: {} }
+        };
+        const valorPuntos = saldoRegistro.valor || { reinicio: "domingo", saldo: {} };
+        const saldo = { ...(valorPuntos.saldo || {}) };
+        for (const meta of registrosMetas) {
+          if (String(meta.miembro) === id) metas.delete(meta.id);
+        }
+        delete saldo[id];
+        ajustes.put({
+          clave: "personas",
+          valor: personas.filter((persona) => String(persona.id) !== id)
+        });
+        ajustes.put({ ...saldoRegistro, valor: { ...valorPuntos, saldo } });
+      };
+      request.onerror = () => {
+        failure = request.error || new Error("No se pudieron leer los datos del miembro.");
+      };
+    });
+  });
+}
+
 export async function leerAjuste(clave) {
   const registro = await obtenerRegistro("ajustes", clave);
   return registro ? registro.valor : undefined;
@@ -222,22 +305,46 @@ function mutarMeta(clave, cambios) {
         return;
       }
 
-      const estabaHecha = Boolean(meta.hecha);
       const eliminar = cambios.eliminar === true;
-      const hecha = eliminar ? false : cambios.hecha;
-      const deltaPuntos = estabaHecha === hecha ? 0 :
-        (hecha ? 1 : -1) * Math.max(0, Number(meta.puntos) || 0);
-
+      const objetivoAnterior = Number(meta.objetivo) > 0 ? Number(meta.objetivo) : 1;
+      const progresoAnterior = Number.isFinite(Number(meta.progreso))
+        ? Math.max(0, Number(meta.progreso))
+        : (meta.hecha ? objetivoAnterior : 0);
+      const estabaHecha = Boolean(meta.hecha) || progresoAnterior >= objetivoAnterior;
+      let actualizada = meta;
       if (eliminar) {
         metas.delete(clave);
-      } else if (estabaHecha !== hecha) {
-        resultado = { ...meta, hecha };
-        metas.put(resultado);
       } else {
-        resultado = meta;
+        const objetivo = cambios.objetivo === undefined
+          ? objetivoAnterior
+          : Number(cambios.objetivo);
+        let progreso = cambios.progreso === undefined
+          ? progresoAnterior
+          : Number(cambios.progreso);
+        if (typeof cambios.hecha === "boolean") progreso = cambios.hecha ? objetivo : 0;
+        actualizada = {
+          ...meta,
+          ...cambios,
+          objetivo,
+          progreso,
+          hecha: progreso >= objetivo
+        };
+        metas.put(actualizada);
+        resultado = actualizada;
       }
 
-      if (deltaPuntos === 0) return;
+      const hechaNueva = !eliminar && Boolean(actualizada.hecha);
+      const miembroAnterior = meta.miembro;
+      const miembroNuevo = eliminar ? miembroAnterior : actualizada.miembro;
+      const puntos = Math.max(0, Number(meta.puntos) || 0);
+      const diferencias = new Map();
+      if (estabaHecha && (!hechaNueva || miembroNuevo !== miembroAnterior)) {
+        diferencias.set(miembroAnterior, (diferencias.get(miembroAnterior) || 0) - puntos);
+      }
+      if (hechaNueva && (!estabaHecha || miembroNuevo !== miembroAnterior)) {
+        diferencias.set(miembroNuevo, (diferencias.get(miembroNuevo) || 0) + puntos);
+      }
+      if (![...diferencias.values()].some((delta) => delta !== 0)) return;
       const puntosRequest = ajustes.get("puntos");
       puntosRequest.onsuccess = () => {
         const registro = puntosRequest.result || {
@@ -246,8 +353,11 @@ function mutarMeta(clave, cambios) {
         };
         const valor = registro.valor || { reinicio: "domingo", saldo: {} };
         const saldo = { ...(valor.saldo || {}) };
-        const actual = Number(saldo[meta.miembro]) || 0;
-        saldo[meta.miembro] = Math.max(0, actual + deltaPuntos);
+        for (const [miembro, delta] of diferencias) {
+          if (typeof miembro !== "string" || delta === 0) continue;
+          const actual = Number(saldo[miembro]) || 0;
+          saldo[miembro] = Math.max(0, actual + delta);
+        }
         ajustes.put({ ...registro, valor: { ...valor, saldo } });
       };
     };
@@ -259,6 +369,21 @@ export function cambiarEstadoMeta(clave, hecha) {
     return Promise.reject(new Error("El estado de la meta debe ser verdadero o falso."));
   }
   return mutarMeta(clave, { hecha });
+}
+
+export function guardarMeta(clave, cambios) {
+  if (!cambios || typeof cambios !== "object" || Array.isArray(cambios)) {
+    return Promise.reject(new Error("Los cambios de la meta no son válidos."));
+  }
+  if (cambios.objetivo !== undefined &&
+      (!Number.isFinite(Number(cambios.objetivo)) || Number(cambios.objetivo) <= 0)) {
+    return Promise.reject(new Error("El objetivo debe ser un número mayor que cero."));
+  }
+  if (cambios.progreso !== undefined &&
+      (!Number.isFinite(Number(cambios.progreso)) || Number(cambios.progreso) < 0)) {
+    return Promise.reject(new Error("El progreso debe ser un número igual o mayor que cero."));
+  }
+  return mutarMeta(clave, cambios);
 }
 
 export function eliminarMeta(clave) {

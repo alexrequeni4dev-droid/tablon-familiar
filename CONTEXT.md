@@ -3,7 +3,7 @@
 > El agente lee este archivo al empezar cada tarea y lo actualiza al terminar. Si está desactualizado, el proyecto va a la deriva: mantenlo al día. Borrar filas de "Registro de sesiones" con más de un mes: el historial fino vive en CHANGELOG.md y en git.
 
 **Actualizado:** 2026-12-17
-**Fase:** T0/T1 en verificación humana; T2/T3 HECHAS; T3.5 EN VERIFICACIÓN HUMANA.
+**Fase:** T0/T1 en verificación humana; T2/T3 HECHAS; T3.5 DESCARTADA; T8 en verificación humana; T9 PENDIENTE.
 **Repo objetivo:** `tablon-familiar` (GitHub, público, Pages): https://github.com/alexrequeni4dev-droid/tablon-familiar — URL publicada: https://alexrequeni4dev-droid.github.io/tablon-familiar/
 
 ## Tareas
@@ -14,13 +14,15 @@
 | T1 | Esqueleto del repo + CI Pages (`deploy.yml`) | H1 (½) | EN VERIFICACIÓN HUMANA |
 | T2 | Reloj + clima Open-Meteo | H1 | HECHA |
 | T3 | IndexedDB + pantallas + export/import | H2 | HECHA |
-| T3.5 | Refresco visual de fidelidad al render (`docs/nota-render-fidelidad.md`) | H2+ | EN VERIFICACIÓN HUMANA |
+| T3.5 | Refresco visual del render original | H2+ | DESCARTADA (sustituida por T8/v2.5) |
+| T8 | Integración operativa del diseño IA v2.5 | H2+ | EN VERIFICACIÓN HUMANA |
+| T9 | Temporizador persistente de cocina | H2+ | PENDIENTE |
 | T6 | Asistente de configuración inicial (`docs/06-cuestionario-configuracion.md`) | H2+ | PENDIENTE |
 | T4 | Vosk-WASM + intenciones + TTS WallPanel | H3 | PENDIENTE |
 | T5 | Cadena LLM + Ajustes + acciones | H4 | PENDIENTE |
 
 Estados válidos: PENDIENTE → EN CURSO → EN VERIFICACIÓN HUMANA → HECHA / DESCARTADA (con motivo).
-Orden de ejecución = orden de la tabla: T3.5 va tras cerrar las verificaciones pendientes de T3 y antes de T6/T4; T6 necesita los almacenes y pantallas de T3.
+Orden de ejecución: T8 sustituye T3.5 y va antes de T9, T6 y T4; T6 necesita los almacenes y pantallas de T3.
 
 ## Decisiones vigentes
 
@@ -28,9 +30,11 @@ Las 10 de `docs/00-resumen-ejecutivo.md` §2 (PWA+WallPanel, Vosk-WASM, cadena L
 
 ## Siguiente paso
 
-T2 añade reloj es-ES y clima/calidad del aire de Open-Meteo con actualización cada 30 minutos; el usuario confirmó que hora y datos se ven legibles y cargan en la tablet. La app aún usa Zaragoza del archivo de ejemplo: la localidad real no se guarda en el repo público y se configurará de forma privada en T6, dentro de IndexedDB. T0/T1 permanecen en verificación humana; el usuario autorizó avanzar tareas no vocales. En el re-test H0, WallPanel devuelve `NotAllowed` para micrófono/Vosk; Firefox reconoce voz con Vosk, pero no se anotó la latencia. El TTS se oye en ambos. radio-browser informa `NetworkError` y la comprobación independiente encontró HTTP 503.
+T8 está implementada: el diseño IA v2.5 sustituye el rediseño T3.5 y conecta agenda, compra, metas, familia, backup y clima con IndexedDB y las funciones reales. Validación y pruebas de navegador pasan; falta confirmar legibilidad y uso táctil en la tablet. T9 (temporizador) es el siguiente paso; después se retomará T6 y luego T4. La localidad real no se guarda en el repo público y se configurará de forma privada en T6. T0/T1 siguen en verificación humana; en H0, WallPanel devuelve `NotAllowed` para micrófono/Vosk; Firefox reconoce voz con Vosk, pero no se anotó la latencia. El TTS se oye en ambos. radio-browser informó `NetworkError` y la comprobación independiente encontró HTTP 503.
 
-T3 implementa IndexedDB, agenda por miembro, eventos próximos, compra, metas y copias JSON. El usuario confirma que T3 está verificado y funciona en tablet, incluidas las comprobaciones que quedaban pendientes. Se mantiene «0 EVENTOS» en «Hoy» cuando no hay eventos en la fecha actual. T3.5 reorganiza la interfaz según la maqueta, conserva los almacenes y formularios, y añade navegación lateral, cabecera con anillos, banner verde, tarjetas de miembros y chips de compra. `node tools/validar.js` y `git diff --check` pasan; en navegador a 1280×800 y 1920×1200 no hay errores de consola ni desbordamiento horizontal, y se probaron altas, cambios de estado, borrados, exportación e importación. T3.5 queda EN VERIFICACIÓN HUMANA: confirmar en la tablet legibilidad a 2–3 m y fidelidad visual. Después, continuar con T6 antes de T4. Pages y Actions siguen activos. El workflow valida con `node tools/validar.js` (sintaxis JS y referencias locales; no es un linter HTML completo). El guardián pre-push busca valores con formato de credencial y no marca prefijos sueltos documentados.
+T3 implementa IndexedDB, agenda por miembro, eventos próximos, compra, metas y copias JSON. El usuario confirma que T3 está verificado y funciona en tablet, incluidas las comprobaciones que quedaban pendientes. Se mantiene «0 EVENTOS» en «Hoy» cuando no hay eventos en la fecha actual. T3.5 había reorganizado la interfaz con navegación lateral, anillos, banner, tarjetas de familia y chips de compra; el usuario eligió después aplicar el diseño IA v2.5, por lo que T3.5 queda DESCARTADA como tarea independiente y su verificación queda sustituida por T8.
+
+T8 usa los mismos almacenes y flujos reales; no migra ni lee los datos de `localStorage` del prototipo. Las metas antiguas conservan `semana`, `hecha` y `puntos` y se proyectan como objetivo 1 con progreso derivado; las nuevas permiten progreso numérico y actualizan puntos transaccionalmente. En navegador se verificaron agenda puntual/recurrente y cumpleaños, compra, metas/puntos, familia, backup/importación, búsqueda de clima y persistencia tras recarga. `node tools/validar.js` y `git diff --check` pasan; `node --test` no encuentra pruebas definidas. La vista no desbordó a 1280×800 ni 1920×1200 y no hubo errores de consola. T8 queda pendiente de verificación visual y táctil en la tablet.
 
 Para las pruebas H0.1–H0.2 del kiosco se usará la v0.12.0 oficial instalada desde GitHub Releases; APKPure queda como espejo de esa misma versión si la descarga oficial no es viable. Mantener el APK de respaldo fuera del repo público. T3 está cerrada; T3.5 debe aprobarse en la tablet antes de continuar con T6/T4.
 
@@ -59,3 +63,4 @@ El run 16 (commit `3c2c38c`) pasó validación y subió `github-pages`, pero `de
 | 2026-12-17 | fix T0 | Fix de sampleRate publicado; Firefox reconoce voz sin latencia registrada; WallPanel sigue con NotAllowed; errores del worker visibles en la página | `3c2c38c`, `94b1579` |
 | 2026-12-17 | T1 Pages | Run 16 falló al consultar metadatos; runs 17, 18 y 19 desplegaron correctamente | `94b1579` |
 | 2026-12-17 | docs WP | Fuente oficial y plan B de WallPanel documentados; T3.5 añadida al tasklist | — |
+| 2026-12-17 | T8 | Integración operativa IA v2.5; IndexedDB y pruebas de navegador correctas; falta validación humana en tablet | — |

@@ -1,130 +1,152 @@
-import { agregarRegistro, eliminarRegistro, obtenerTodos, guardarRegistro } from "./datos.js";
+import { agregarRegistro, eliminarRegistro, eliminarRegistros, guardarRegistro, obtenerTodos } from "./datos.js";
+import { confirmar, escapar, mostrarToast, notificarCambio } from "./modales.js";
 
 let articulos = [];
+let inicializado = false;
 
-function actualizarEstado(mensaje, error = false) {
-  const estado = document.getElementById("compra-estado");
-  estado.textContent = mensaje;
-  estado.classList.toggle("error", error);
+function actualizarBadge() {
+  const pendientes = articulos.filter((articulo) => !articulo.comprado).length;
+  document.getElementById("badge-compra").textContent = pendientes ? String(pendientes) : "";
 }
 
-function crearArticulo(articulo) {
-  const fila = document.createElement("li");
-  fila.className = "fila-compra";
-  if (articulo.comprado) fila.classList.add("comprado");
-
-  const label = document.createElement("label");
-  label.className = "articulo-label";
-  const check = document.createElement("input");
-  check.type = "checkbox";
-  check.checked = Boolean(articulo.comprado);
-  check.dataset.id = String(articulo.id);
-  check.setAttribute("aria-label", `Marcar ${articulo.nombre} como comprado`);
-  const nombre = document.createElement("span");
-  nombre.className = "articulo-nombre";
-  nombre.textContent = articulo.nombre;
-  const cantidad = document.createElement("span");
-  cantidad.className = "articulo-cantidad";
-  cantidad.textContent = articulo.cantidad ? `× ${articulo.cantidad}` : "";
-  label.append(check, nombre, cantidad);
-
-  const boton = document.createElement("button");
-  boton.type = "button";
-  boton.className = "boton-eliminar";
-  boton.dataset.id = String(articulo.id);
-  boton.setAttribute("aria-label", `Eliminar ${articulo.nombre}`);
-  boton.textContent = "Eliminar";
-  fila.append(label, boton);
-  return fila;
-}
-
-function renderizar() {
+function renderizarPortada() {
   const pendientes = articulos.filter((articulo) => !articulo.comprado);
-  const contador = String(pendientes.length);
-  const resumen = document.getElementById("contador-compra");
-  resumen.textContent = contador;
-  resumen.setAttribute(
-    "aria-label",
-    `${contador} ${pendientes.length === 1 ? "artículo pendiente" : "artículos pendientes"}`
-  );
-  const insignia = document.getElementById("nav-contador-compra");
-  insignia.textContent = contador;
-  insignia.setAttribute(
-    "aria-label",
-    `${contador} ${pendientes.length === 1 ? "artículo pendiente" : "artículos pendientes"}`
-  );
-  const lista = document.getElementById("lista-compra");
+  const resumen = document.getElementById("hoy-compra-sub");
+  resumen.textContent = pendientes.length
+    ? `${pendientes.length} pendiente${pendientes.length === 1 ? "" : "s"}`
+    : "al día";
+  document.getElementById("hoy-compra").innerHTML =
+    `<div class="res-num">${pendientes.length} <small>de ${articulos.length} artículos</small></div>
+     <div class="res-items">${pendientes.slice(0, 4).map((articulo) =>
+       `<span>· ${escapar(articulo.nombre)}${articulo.cantidad ? ` × ${escapar(articulo.cantidad)}` : ""}</span>`
+     ).join("") || '<span class="mini">Lista vacía</span>'}</div>
+     <div class="res-pie">Ver la lista completa</div>`;
+}
+
+function renderizarLista() {
+  const pendientes = articulos.filter((articulo) => !articulo.comprado);
+  const comprados = articulos.filter((articulo) => articulo.comprado);
+  document.getElementById("compra-sub").textContent =
+    `${pendientes.length} pendiente${pendientes.length === 1 ? "" : "s"} · ${comprados.length} comprado${comprados.length === 1 ? "" : "s"}`;
   const ordenados = [...articulos].sort((a, b) =>
     Number(Boolean(a.comprado)) - Number(Boolean(b.comprado)) ||
-    a.nombre.localeCompare(b.nombre, "es")
+    String(a.nombre).localeCompare(String(b.nombre), "es")
   );
-  if (!ordenados.length) {
-    const vacio = document.createElement("li");
-    vacio.className = "mensaje-vacio";
-    vacio.textContent = "La lista está vacía. Añade el primer artículo.";
-    lista.replaceChildren(vacio);
+  document.getElementById("compra-pend").innerHTML = ordenados.length
+    ? ordenados.map((articulo) => `<div class="item${articulo.comprado ? " hecha" : ""}" data-item="${articulo.id}">
+        <input type="checkbox" ${articulo.comprado ? "checked" : ""} aria-label="Marcar ${escapar(articulo.nombre)} como comprado">
+        <span class="nombre">${escapar(articulo.nombre)}${articulo.cantidad ? ` <small>× ${escapar(articulo.cantidad)}</small>` : ""}</span>
+        <button class="quitar" type="button" title="Quitar de la lista" aria-label="Quitar ${escapar(articulo.nombre)}">✕</button>
+      </div>`).join("")
+    : '<p class="mini" style="padding:.5rem 0">La lista está vacía. Añade el primer artículo.</p>';
+  renderizarPortada();
+  actualizarBadge();
+}
+
+async function cargar() {
+  articulos = await obtenerTodos("items");
+  renderizarLista();
+}
+
+async function cambiarEstado(elemento) {
+  const fila = elemento.closest("[data-item]");
+  const articulo = articulos.find((item) => String(item.id) === fila?.dataset.item);
+  if (!articulo) return;
+  try {
+    await guardarRegistro("items", { ...articulo, comprado: elemento.checked });
+    await cargar();
+    notificarCambio();
+  } catch (error) {
+    elemento.checked = !elemento.checked;
+    mostrarToast(`No se pudo actualizar el artículo: ${error.message}`);
+  }
+}
+
+async function eliminarDesdeLista(elemento) {
+  const fila = elemento.closest("[data-item]");
+  const articulo = articulos.find((item) => String(item.id) === fila?.dataset.item);
+  if (!articulo) return;
+  try {
+    await eliminarRegistro("items", articulo.id);
+    mostrarToast("Artículo quitado de la lista");
+    notificarCambio();
+  } catch (error) {
+    mostrarToast(`No se pudo eliminar el artículo: ${error.message}`);
+  }
+}
+
+async function anadirArticulo() {
+  const input = document.getElementById("compra-nuevo");
+  const nombre = input.value.trim();
+  if (!nombre) {
+    mostrarToast("Escribe el nombre del artículo.");
+    input.focus();
     return;
   }
-  lista.replaceChildren(...ordenados.map(crearArticulo));
+  try {
+    await agregarRegistro("items", {
+      nombre,
+      comprado: false,
+      cantidad: "1",
+      categoria: "super"
+    });
+    input.value = "";
+    mostrarToast("Artículo añadido");
+    notificarCambio();
+    input.focus();
+  } catch (error) {
+    mostrarToast(`No se pudo añadir el artículo: ${error.message}`);
+  }
 }
 
 export async function iniciarCompra() {
-  const form = document.getElementById("form-item");
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    actualizarEstado("");
-    const datos = new FormData(form);
-    const nombre = String(datos.get("nombre")).trim();
-    const cantidad = String(datos.get("cantidad")).trim() || "1";
-    if (!nombre) {
-      actualizarEstado("Escribe el nombre del artículo.", true);
+  if (inicializado) return;
+  inicializado = true;
+  document.getElementById("compra-anadir").addEventListener("click", () => void anadirArticulo());
+  document.getElementById("compra-nuevo").addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter") {
+      evento.preventDefault();
+      void anadirArticulo();
+    }
+  });
+  document.getElementById("compra-pend").addEventListener("change", (evento) => {
+    if (evento.target.matches("input[type=checkbox]")) void cambiarEstado(evento.target);
+  });
+  document.getElementById("compra-pend").addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".quitar");
+    if (boton) void eliminarDesdeLista(boton);
+  });
+  document.getElementById("compra-vaciar-hechos").addEventListener("click", async () => {
+    const hechos = articulos.filter((articulo) => articulo.comprado);
+    if (!hechos.length) {
+      mostrarToast("No hay artículos comprados que vaciar.");
       return;
     }
+    if (!await confirmar("Vaciar comprados", `Se quitarán ${hechos.length} artículos ya comprados.`)) return;
     try {
-      await agregarRegistro("items", {
-        nombre,
-        comprado: false,
-        cantidad,
-        categoria: "super"
-      });
-      form.reset();
-      document.getElementById("item-cantidad").value = "1";
-      articulos = await obtenerTodos("items");
-      renderizar();
-      document.getElementById("item-nombre").focus();
+      await eliminarRegistros("items", hechos.map((articulo) => articulo.id));
+      mostrarToast("Comprados vaciados");
+      notificarCambio();
     } catch (error) {
-      actualizarEstado(`No se pudo añadir el artículo: ${error.message}`, true);
+      mostrarToast(`No se pudieron vaciar los artículos: ${error.message}`);
     }
   });
-
-  const lista = document.getElementById("lista-compra");
-  lista.addEventListener("change", async (event) => {
-    const check = event.target.closest("input[type=checkbox][data-id]");
-    if (!check) return;
-    const articulo = articulos.find((item) => item.id === Number(check.dataset.id));
-    if (!articulo) return;
+  document.getElementById("compra-vaciar-todo").addEventListener("click", async () => {
+    if (!articulos.length) {
+      mostrarToast("La lista ya está vacía.");
+      return;
+    }
+    if (!await confirmar("Vaciar toda la lista", "Se quitarán todos los artículos, comprados y pendientes.")) return;
     try {
-      await guardarRegistro("items", { ...articulo, comprado: check.checked });
-      articulos = await obtenerTodos("items");
-      renderizar();
+      await eliminarRegistros("items", articulos.map((articulo) => articulo.id));
+      mostrarToast("Lista vaciada");
+      notificarCambio();
     } catch (error) {
-      check.checked = !check.checked;
-      actualizarEstado(`No se pudo actualizar el artículo: ${error.message}`, true);
+      mostrarToast(`No se pudo vaciar la lista: ${error.message}`);
     }
   });
-
-  lista.addEventListener("click", async (event) => {
-    const boton = event.target.closest("button[data-id]");
-    if (!boton) return;
-    try {
-      await eliminarRegistro("items", Number(boton.dataset.id));
-      articulos = await obtenerTodos("items");
-      renderizar();
-    } catch (error) {
-      actualizarEstado(`No se pudo eliminar el artículo: ${error.message}`, true);
-    }
+  document.addEventListener("tablon:actualizar", () => {
+    void cargar().catch((error) => mostrarToast(`No se pudo actualizar la compra: ${error.message}`));
   });
-
-  articulos = await obtenerTodos("items");
-  renderizar();
+  await cargar();
 }
